@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Research Decks</title>
+<meta name="description" content="Self-contained research and diligence decks." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#060D1A; --blue:#015AE9; --cyan:#01B2F4;
+    --bg:#F8F9FA; --card:#FFFFFF; --border:#E8EAF0;
+    --text:#0A1424; --muted:#5A6577;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.55;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    padding:clamp(28px,7vw,88px) 22px 56px;
+  }
+  .wrap{width:100%;max-width:760px}
+  header{margin-bottom:clamp(30px,5vw,52px)}
+  .eyebrow{
+    font-family:'Inter Tight',sans-serif;font-size:12px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+    margin-bottom:14px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--cyan);border-radius:2px}
+  h1{
+    font-family:'Inter Tight',sans-serif;font-weight:800;
+    font-size:clamp(30px,5.4vw,46px);line-height:1.05;letter-spacing:-.02em;
+    color:var(--navy);margin-bottom:14px;
+  }
+  .lede{font-size:clamp(15px,2.1vw,17px);color:var(--muted);max-width:60ch}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:8px;
+    padding:clamp(22px,3.4vw,32px);
+    box-shadow:0 1px 3px rgba(6,13,26,0.04);
+    transition:box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .card:hover{box-shadow:0 8px 30px rgba(6,13,26,0.09);border-color:#D6DAE6;transform:translateY(-2px)}
+  .card + .card{margin-top:18px}
+  .card-kicker{
+    font-family:'Inter Tight',sans-serif;font-size:11.5px;font-weight:600;
+    letter-spacing:.10em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;
+  }
+  .card h2{
+    font-family:'Inter Tight',sans-serif;font-weight:700;
+    font-size:clamp(21px,3.1vw,27px);line-height:1.12;letter-spacing:-.01em;
+    color:var(--navy);margin-bottom:12px;
+  }
+  .card p{font-size:14.5px;color:var(--text);opacity:.86;margin-bottom:18px;max-width:62ch}
+  .card-meta{
+    font-size:12.5px;color:var(--muted);margin-bottom:20px;
+    padding-top:16px;border-top:1px solid var(--border);
+    display:flex;flex-wrap:wrap;gap:7px 14px;
+  }
+  .card-meta b{color:var(--text);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:600;
+    text-decoration:none;border-radius:6px;padding:10px 18px;
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid var(--border);color:var(--navy);background:#fff;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .btn:hover{border-color:#C3C9D6;background:#FBFCFD}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:#0149BC;border-color:#0149BC}
+  .btn .arr{transition:transform .15s ease}
+  .btn:hover .arr{transform:translateX(2px)}
+  footer{
+    width:100%;max-width:760px;margin-top:auto;padding-top:44px;
+    font-size:12px;color:var(--muted);
+  }
+  footer .rule{height:1px;background:var(--border);margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Research Decks</div>
+    <h1>Diligence &amp; research, in the browser</h1>
+    <p class="lede">Self-contained decks — open one and advance slides with the scroll wheel, arrow keys, or the left-edge table of contents.</p>
+  </header>
+
+  <main>
+    <article class="card">
+      <div class="card-kicker">Consumer · Family Entertainment</div>
+      <h2>Neobio → Upper East Side</h2>
+      <p>Can the premium Chinese “family center” model (奈尔宝) transplant to NYC’s Upper East Side? A researcher-edition analysis of the unit economics, the NYC family-club market, the regulatory landmines, and whether the concept is venture-scale — with the load-bearing unknowns flagged rather than papered over.</p>
+      <div class="card-meta"><span>Researcher Edition</span><span><b>45</b> slides</span><span>English &amp; 中文</span><span>June 2026</span></div>
+      <div class="actions">
+        <a href="neobio-nyc-transplant/" class="btn primary">English<span class="arr">→</span></a>
+        <a href="neobio-nyc-transplant/zh.html" class="btn">中文<span class="arr">→</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="rule"></div>
+    Static decks served via GitHub Pages. Each deck is a single HTML file.
+  </footer>
+</div>
+</body>
+</html>

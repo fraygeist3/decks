@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>奈尔宝 → 纽约上东区 —— 模式移植尽职调查（研究员完整版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#060D1A; --blue:#015AE9; --cyan:#01B2F4;
+    --bg:#F8F9FA; --card:#FFFFFF; --border:#E8EAF0;
+    --text:#0A1424; --muted:#5A6577; --green:#0E8A4F; --red:#C23B3B; --amber:#B97400;
+    --maxw:1000px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Inter','Noto Sans SC',sans-serif;color:var(--text);background:var(--navy);-webkit-font-smoothing:antialiased}
+  .deck{scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh;scroll-behavior:smooth}
+  .slide{height:100vh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center;background:var(--bg);border-top:4px solid transparent}
+  .slide.dark{background:var(--navy);color:#fff}
+  .slide-inner{width:100%;max-width:var(--maxw);margin:0 auto;padding:54px 64px;margin-left:calc(50% - 430px)}
+  .sec01{border-top-color:var(--blue)} .sec02{border-top-color:var(--cyan)}
+  .sec03{border-top-color:var(--blue)} .sec04{border-top-color:var(--navy)}
+  .sec05{border-top-color:var(--cyan)} .sec06{border-top-color:var(--blue)}
+  .sec07{border-top-color:var(--cyan)}
+  h1{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-weight:800;letter-spacing:-0.01em;line-height:1.12}
+  h2{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-weight:700;font-size:25px;letter-spacing:-0.01em;line-height:1.32;margin-bottom:16px}
+  .slide.dark h2{color:#fff}
+  .kicker{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:var(--blue);margin-bottom:14px}
+  .slide.dark .kicker{color:var(--cyan)}
+  p{font-size:14px;line-height:1.7;color:var(--text)}
+  .slide.dark p{color:#D7DEEA}
+  .muted{color:var(--muted)} .slide.dark .muted{color:#9FB0C6}
+  ul{list-style:none} li{font-size:13.5px;line-height:1.62;margin-bottom:9px;padding-left:16px;position:relative;color:var(--text)}
+  .slide.dark li{color:#D7DEEA}
+  li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+  .slide.dark li:before{background:var(--cyan)}
+  li strong{color:var(--text);font-weight:700} .slide.dark li strong{color:#fff}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px}
+  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:6px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:16px 18px}
+  .slide.dark .card{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.14)}
+  .card h3{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em}
+  .slide.dark .card h3{color:#fff}
+  .stat{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-weight:800;font-size:32px;letter-spacing:-0.02em;color:var(--blue);line-height:1.05}
+  .slide.dark .stat{color:var(--cyan)}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+  .stat-box{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:14px 16px}
+  .slide.dark .stat-box{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.14)}
+  .stat-box .lbl{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
+  .slide.dark .stat-box .lbl{color:#9FB0C6}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.03em;color:var(--muted)}
+  .slide.dark th,.slide.dark td{border-bottom-color:rgba(255,255,255,0.14)}
+  .slide.dark th{color:#9FB0C6} .slide.dark td{color:#D7DEEA}
+  td strong{font-weight:700}
+  .bb{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .bull,.bear{border-radius:4px;padding:16px 18px}
+  .bull{background:rgba(14,138,79,0.08);border:1px solid rgba(14,138,79,0.3)}
+  .bear{background:rgba(194,59,59,0.07);border:1px solid rgba(194,59,59,0.28)}
+  .slide.dark .bull{background:rgba(14,138,79,0.16);border-color:rgba(46,200,120,0.4)}
+  .slide.dark .bear{background:rgba(194,59,59,0.18);border-color:rgba(240,120,120,0.42)}
+  .bull h3,.bear h3{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;margin-bottom:10px}
+  .bull h3{color:var(--green)} .bear h3{color:var(--red)}
+  .slide.dark .bull h3{color:#54d894} .slide.dark .bear h3{color:#f08a8a}
+  .bull li:before{background:var(--green)} .bear li:before{background:var(--red)}
+  .slide.dark .bull li,.slide.dark .bear li{color:#EAF0F7}
+  .callout{margin-top:14px;background:var(--navy);color:#fff;border-radius:4px;padding:14px 18px;font-size:13px;line-height:1.66}
+  .callout strong{color:var(--cyan)}
+  .slide.dark .callout{background:rgba(1,178,244,0.12);border:1px solid rgba(1,178,244,0.35)}
+  .pull{border-left:3px solid var(--cyan);padding:8px 0 8px 16px;margin:10px 0;font-size:13px;color:var(--text);line-height:1.66}
+  .slide.dark .pull{color:#D7DEEA}
+  .pull cite{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:6px}
+  .slide.dark .pull cite{color:#9FB0C6}
+  .cite{font-size:9px;vertical-align:super;line-height:0}
+  .cite a{color:var(--blue);text-decoration:none;font-weight:600}
+  .slide.dark .cite a{color:var(--cyan)}
+  .cite a:hover{text-decoration:underline}
+  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.03em;padding:3px 8px;border-radius:3px;margin-bottom:8px}
+  .tag.hole{background:rgba(185,116,0,0.13);color:var(--amber);border:1px solid rgba(185,116,0,0.3)}
+  .tag.risk{background:rgba(194,59,59,0.1);color:var(--red);border:1px solid rgba(194,59,59,0.3)}
+  .pageno{position:fixed;bottom:16px;right:22px;font-size:11px;color:var(--muted);z-index:40;font-family:'Inter Tight'}
+  .slide.dark ~ .pageno{color:#fff}
+  /* TOC sidebar — left gutter, LessWrong-style typographic (canonical pattern) */
+  .toc-trigger{position:fixed;left:0;top:0;bottom:0;width:calc(50% - 510px);z-index:59}
+  .toc-sidebar{position:fixed;left:calc(50% - 690px);top:50%;transform:translateY(-50%);width:170px;z-index:60;
+    opacity:0;transition:opacity .35s ease;pointer-events:none;max-height:90vh;overflow-y:auto;scrollbar-width:none}
+  .toc-sidebar::-webkit-scrollbar{display:none}
+  .toc-trigger:hover ~ .toc-sidebar,.toc-sidebar:hover{opacity:1;pointer-events:auto}
+  .toc-list{padding:0}
+  .toc-item-btn{display:flex;align-items:flex-start;gap:0.5rem;width:100%;padding:3px 0;border:none;background:none;cursor:pointer;text-align:left}
+  .toc-item-btn .toc-dot{width:4px;height:4px;border-radius:50%;background:var(--border);margin-top:7px;flex-shrink:0;transition:background .2s,transform .2s}
+  .toc-item-btn.active .toc-dot{background:var(--blue);transform:scale(1.6)}
+  .toc-item-btn:hover .toc-dot{background:var(--muted)}
+  .toc-item-label{font-size:11.5px;line-height:1.5;color:var(--muted);font-weight:400;transition:color .15s}
+  .toc-item-btn.active .toc-item-label{color:var(--text);font-weight:600}
+  .toc-item-btn:hover .toc-item-label{color:var(--text)}
+  .toc-item-btn .toc-num{font-size:9px;color:#A6B0C0;margin-left:auto;padding-left:0.5rem;flex-shrink:0;margin-top:5px}
+  .toc-item-btn.nested{padding-left:0.75rem}
+  .toc-item-btn.nested .toc-item-label{font-size:10.5px}
+  .toc-item-btn.nested .toc-dot{width:3px;height:3px;margin-top:6.5px}
+  .toc-section-header{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.04em;color:var(--blue);padding:9px 0 3px;margin:0}
+  .toc-section-divider{height:6px}
+  /* dark-slide legibility variant */
+  .toc-sidebar.on-dark .toc-item-label{color:#9FB0C6}
+  .toc-sidebar.on-dark .toc-item-btn.active .toc-item-label{color:#fff}
+  .toc-sidebar.on-dark .toc-item-btn:hover .toc-item-label{color:#fff}
+  .toc-sidebar.on-dark .toc-item-btn .toc-dot{background:rgba(255,255,255,0.28)}
+  .toc-sidebar.on-dark .toc-item-btn.active .toc-dot{background:var(--cyan)}
+  .toc-sidebar.on-dark .toc-section-header{color:var(--cyan)}
+  .toc-sidebar.on-dark .toc-item-btn .toc-num{color:#6E7E93}
+  @media(max-width:1280px){.toc-sidebar,.toc-trigger{display:none}}
+  /* nav arrows */
+  .nav{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
+  .nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.9);cursor:pointer;font-size:15px;color:var(--navy);display:flex;align-items:center;justify-content:center;transition:.15s}
+  .nav button:hover{background:#fff;border-color:var(--blue)}
+  .nav.on-dark button{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff}
+  .nav.on-dark button:hover{background:rgba(255,255,255,0.22)}
+  /* cover */
+  .cover-inner{margin-left:calc(50% - 430px);max-width:760px;padding:54px 64px}
+  .cover-eyebrow{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.1em;color:var(--cyan);margin-bottom:22px}
+  .cover h1{font-size:46px;color:#fff;margin-bottom:18px;line-height:1.18}
+  .cover .sub{font-size:17px;color:#AEBDD2;line-height:1.66;max-width:660px}
+  .cover .meta{margin-top:30px;font-size:12.5px;color:#8294AC;line-height:1.9}
+  .divider-inner{margin-left:calc(50% - 430px);max-width:760px;padding:54px 64px}
+  .divider .big{font-family:'Inter Tight','Noto Sans SC',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.12em;color:var(--cyan)}
+  .divider h1{font-size:38px;color:#fff;margin:14px 0 16px;line-height:1.2}
+  .divider .lede{font-size:15px;color:#AEBDD2;line-height:1.75;max-width:680px}
+  .srcs{column-count:2;column-gap:28px;font-size:10.5px;line-height:1.5;margin-top:8px}
+  .srcs .s{break-inside:avoid;margin-bottom:7px;color:var(--muted)}
+  .srcs .s b{color:var(--text);font-weight:700}
+  .note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .dense .slide-inner{padding-top:36px;padding-bottom:36px}
+  .dense h2{font-size:22px;margin-bottom:12px}
+  .dense li{font-size:12.5px;margin-bottom:7px;line-height:1.55}
+  .dense p,.dense td,.dense th{font-size:12px}
+  .legend{font-size:11px;color:var(--muted);margin-top:10px}
+  .barwrap{margin-top:6px}
+  .bar{height:30px;border-radius:3px;display:flex;align-items:center;padding-left:10px;color:#fff;font-size:12px;font-weight:600;font-family:'Inter Tight','Noto Sans SC',sans-serif;margin-bottom:8px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div style="position:fixed;top:14px;right:18px;z-index:99999;display:flex;gap:9px;align-items:center;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:12.5px;line-height:1;background:rgba(255,255,255,0.94);border:1px solid #E8EAF0;border-radius:7px;padding:7px 11px;box-shadow:0 2px 8px rgba(6,13,26,0.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)"><a href="../" style="color:#5A6577;text-decoration:none;font-weight:500">↖ Overview</a><span style="width:1px;height:13px;background:#E8EAF0;display:inline-block"></span><a href="index.html" style="color:#5A6577;font-weight:500;text-decoration:none;padding:0 3px">EN</a><a href="zh.html" style="color:#015AE9;font-weight:700;text-decoration:none;padding:0 3px">中文</a></div>
+<div class="toc-trigger"></div>
+<nav class="toc-sidebar" id="tocSidebar"><div class="toc-list" id="tocList"></div></nav>
+<div class="deck" id="deck"></div>
+<div class="nav" id="nav"><button id="prev">↑</button><button id="next">↓</button></div>
+<div class="pageno" id="pageno"></div>
+
+<script>
+/* ---------- 引用来源：唯一事实源 ---------- */
+const CITATIONS = [
+ /*1*/ {t:"36氪 —— 奈尔宝单店经营数据（营收/利润率/建店成本/面积）", u:"https://36kr.com/p/1638543112369412", d:"2022", note:"弱来源：搜索摘要；原页直接抓取返回 403"},
+ /*2*/ {t:"ArchDaily —— 奈尔宝上海家庭中心（唯想国际 X+Living）", u:"https://www.archdaily.com/877575", d:"2017"},
+ /*3*/ {t:"大河票 —— 奈尔宝门店信息（业态构成 + 餐饮代金券机制）", u:"https://www.dahepiao.com", d:"2026 访问"},
+ /*4*/ {t:"腾讯 QQ 新闻 —— 高端儿童乐园品类（“把迪士尼装进商场”）", u:"https://news.qq.com/rain/a/20220217A03BN100", d:"2022-02-17"},
+ /*5*/ {t:"百度百科 / 企查猫 —— 奈尔宝公司档案（门店、股权、融资）", u:"https://baike.baidu.com", d:"2026 访问"},
+ /*6*/ {t:"ArchDaily —— 奈尔宝杭州店（8,000 平方米）", u:"https://www.archdaily.com/900104", d:"2018"},
+ /*7*/ {t:"亲子会 —— 奈尔宝门票定价", u:"https://www.qinzihui.cn/neobio.html", d:"2024"},
+ /*8*/ {t:"Designboom —— 奈尔宝 / 唯想国际设计专题", u:"https://www.designboom.com", d:"2018-08-09"},
+ /*9*/ {t:"阿里云创业 —— 奈尔宝 B 轮（CMC 资本，逾 ¥1 亿）", u:"https://startup.aliyun.com/info/1021740", d:"2019"},
+ /*10*/ {t:"腾讯 QQ 新闻 —— 奈尔宝获腾讯战略投资", u:"https://news.qq.com/rain/a/20201229A05X1700", d:"2020-12"},
+ /*11*/ {t:"LittleSteps Asia —— 奈尔宝 & 美兰 Meland 实地体验", u:"https://www.littlestepsasia.com", d:"2026 访问"},
+ /*12*/ {t:"赢商网 —— 高端亲子乐园赛道（奈尔宝/美兰/宝贝王）", u:"https://www.winshang.com/news714312", d:"2026 访问"},
+ /*13*/ {t:"LittleMonkey HK —— 大白鲸 Mr. Tree 餐厅+游乐混合业态", u:"https://www.littlemonkey.hk/facility/mr-tree", d:"2026 访问"},
+ /*14*/ {t:"New York Family —— The Wonder 会员制家庭俱乐部（翠贝卡）", u:"https://www.newyorkfamily.com", d:"2024"},
+ /*15*/ {t:"West Side Rag —— Cocoon 进驻上西区（14,000 平方英尺）", u:"https://www.westsiderag.com/2025/01/10", d:"2025-01-10"},
+ /*16*/ {t:"Tribeca Citizen —— Primary 家庭俱乐部开业（5,300 平方英尺，$680→$800/月）", u:"https://tribecacitizen.com/2025/02/24", d:"2025-02-24"},
+ /*17*/ {t:"Tribeca Citizen —— Complete Playground 进驻金融区（45,000 平方英尺）", u:"https://tribecacitizen.com/2024/03/29", d:"2024-03-29"},
+ /*18*/ {t:"Union Square Play —— 上东区门店（东 84 街 245 号）", u:"https://www.unionsquareplay.com", d:"2026 访问"},
+ /*19*/ {t:"CBS 纽约新闻 —— 上东区学前班学位短缺", u:"https://www.cbsnews.com/newyork", d:"2026 访问"},
+ /*20*/ {t:"Tribeca Citizen —— CitiBabes 关店（房东/合作公寓地产纠纷）", u:"https://tribecacitizen.com/2018/04/23", d:"2018-04-23"},
+ /*21*/ {t:"ABC7 纽约 —— Apple Seeds 永久关店（疫情）", u:"https://abc7ny.com/6137511", d:"2020"},
+ /*22*/ {t:"Crain's New York —— Kidville 收购 JW Tumbles，门店从 7 扩到 43", u:"https://www.crainsnewyork.com/article/20090106", d:"2009"},
+ /*23*/ {t:"PR Newswire —— Kidville 知识产权在第 7 章清算中挂牌出售", u:"https://www.prnewswire.com/news-releases/intellectual-property-assets-of-kidville-301179115.html", d:"2020-11"},
+ /*24*/ {t:"纽约州审计长（OSC）—— 纽约市 5 岁以下人口 −18.3%", u:"https://www.osc.ny.gov/files/reports/osdc/pdf/report-15-2024.pdf", d:"2023-12"},
+ /*25*/ {t:"Agglomerations（Substack，引用普查数据）—— 曼哈顿 5 岁以下 −18.9%，跌势放缓", u:"https://agglomerations.substack.com", d:"2024"},
+ /*26*/ {t:"Patch —— 上东区更年轻了；CD8 区 18 岁以下增至 33,594（2020 普查）", u:"https://patch.com/new-york/upper-east-side-nyc", d:"2021"},
+ /*27*/ {t:"Point2Homes —— 上东区人口统计（收入）", u:"https://www.point2homes.com", d:"2024"},
+ /*28*/ {t:"Crain's New York / REBNY —— 麦迪逊大道临街一层租金约 $878/平方英尺", u:"https://www.crainsnewyork.com/real-estate", d:"2025"},
+ /*29*/ {t:"NYCCREA —— 纽约市商业地产街区租金指南", u:"https://nyccrea.com", d:"2025"},
+ /*30*/ {t:"FamilyEntertainmentCenter.com / Dreamland Playground —— FEC 坪效基准", u:"https://familyentertainmentcenter.com/amusement-articles/120-revenue-per-square-foot.html", d:"2025"},
+ /*31*/ {t:"All American Construction Group —— 纽约市餐厅装修每平方英尺造价", u:"https://allamericancg.com", d:"2025"},
+ /*32*/ {t:"Marwey —— FEC / 蹦床公园保险成本（投资额的 4–8%）", u:"https://www.marweyarcade.com", d:"2025"},
+ /*33*/ {t:"Cushman & Wakefield —— 曼哈顿零售 2025 Q2（上东/上西区空置率 <10%）", u:"https://www.cushmanwakefield.com", d:"2025"},
+ /*34*/ {t:"Mommy Poppins / Complete Playground —— 曼哈顿生日派对套餐（$1,300 起）", u:"https://mommypoppins.com", d:"2025"},
+ /*35*/ {t:"纽约州参议院 —— 一般义务法 §5-326（免责声明无效）", u:"https://www.nysenate.gov/legislation/laws/GOB/5-326", d:"2026 访问"},
+ /*36*/ {t:"SportWaiver —— 纽约州 GOL §5-326 不可执行性分析", u:"https://www.sportwaiver.com", d:"2026 访问"},
+ /*37*/ {t:"UpCodes —— 纽约市商业叠加区游乐用途面积上限（3,000 / 5,000 平方英尺）", u:"https://up.codes/s/select-commercial-overlay", d:"2026 访问"},
+ /*38*/ {t:"纽约市城市规划局 —— 分区用途组（Use Groups）", u:"https://home.nyc.gov/site/planning/zoning/districts-tools/use-groups.page", d:"2026 访问"},
+ /*39*/ {t:"纽约市卫生局（DOHMH）—— 卫生法第 47 条（托育服务定义）", u:"https://www.nyc.gov/assets/doh/downloads/pdf/dc/article-47-revisions.pdf", d:"2026 访问"},
+ /*40*/ {t:"纽约市建筑局（DOB）—— 集会场所运营证（≥75 人）", u:"https://www.nyc.gov/site/buildings/property-or-business-owner/place-of-assembly-certificate-of-operation.page", d:"2026 访问"},
+ /*41*/ {t:"NYC Business —— 餐饮经营许可 + 卫生评级制度", u:"https://nyc-business.nyc.gov/nycbusiness/description/food-service-establishment-permit", d:"2026 访问"},
+ /*42*/ {t:"美国无障碍委员会 —— ADA 第 10 章：游乐区域规范", u:"https://www.access-board.gov/ada/guides/chapter-10-play-areas/", d:"2026 访问"},
+ /*43*/ {t:"Crunchbase / PitchBook —— Camp（camp.com）累计融资约 $1.2 亿", u:"https://www.crunchbase.com/organization/camp-nyc", d:"2026 访问"},
+ /*44*/ {t:"Patch —— Camp 关闭 SoNo Collection 门店，退出康涅狄格州", u:"https://patch.com/connecticut/norwalk", d:"2026 访问"},
+ /*45*/ {t:"StockTitan —— Camp + Simon Property Group 轻资产合作", u:"https://www.stocktitan.net/news/SPG", d:"2026 访问"},
+ /*46*/ {t:"Unleashed Brands / CB Insights —— 1,300+ 门店，系统销售额 $11 亿", u:"https://www.unleashedbrands.com/about-us/mission-vision", d:"2024"},
+ /*47*/ {t:"PR Newswire —— Main Event 被 Dave & Buster's 以 $8.35 亿收购", u:"https://www.prnewswire.com/news-releases/main-event-to-be-acquired-by-dave--busters-for-835-million-301518769.html", d:"2022-04"},
+ /*48*/ {t:"BusinessWire —— Unleashed Brands 与 Seidler Equity（PE）合作", u:"https://www.businesswire.com/news/home/20230215005711", d:"2023-02-15"},
+ /*49*/ {t:"Nation's Restaurant News / SEC —— CEC（Chuck E. Cheese）第 11 章破产保护", u:"https://www.nrn.com", d:"2020"},
+ /*50*/ {t:"Sharpsheets / VettedBiz —— Kidcreate Studio 加盟经济模型（单店毛收入约 $25.6 万）", u:"https://sharpsheets.io/blog/kidcreate-studio-franchise-costs-fees-profits", d:"2025"},
+ /*51*/ {t:"PlaytimePlayground —— 室内游乐净利率（10–20%），24–30 个月回本", u:"https://playtimeplayground.com/blog/are-indoor-play-areas-profitable-profit-margins-factors", d:"2026"},
+ /*52*/ {t:"Tinybeans —— 纽约会员制游乐空间定价", u:"https://www.tinybeans.com/new-york/nyc-members-only-play-spaces", d:"2026 访问"},
+ /*53*/ {t:"纽约州劳工局 —— 游乐设备许可（最低 $100 万责任险）", u:"https://dol.ny.gov/amusement-device-permitting-new-york-state", d:"2025"},
+];
+function ci(){var a=[].slice.call(arguments);return '<sup class="cite">'+a.map(function(n){var c=CITATIONS[n-1];return '<a href="'+c.u+'" target="_blank" title="'+c.t.replace(/"/g,'&quot;')+'">['+n+']</a>';}).join('')+'</sup>';}
+
+/* ---------- SLIDES：唯一事实源 ---------- */
+const SLIDES = [
+/* ===== 前言（深色） ===== */
+{kind:"cover"},
+
+{sec:"前言", title:"什么是“家庭中心”", dark:true, body:`
+<div class="kicker">市场定义</div>
+<h2>中国的“家庭中心”是一个高端综合体——把室内游乐、正餐餐厅、儿童图书馆和生日派对融为一个目的地，业内戏称“把迪士尼装进商场”。</h2>
+<div class="cols">
+<div>
+<p>奈尔宝（奈尔宝家庭中心）所定义的这个品类，<strong>不是一个室内游乐场</strong>。它是一个 50,000–60,000 平方英尺、以设计驱动、可玩一整天的目的地，面向有 0–14 岁孩子的城市家庭，落位于高端购物中心内部。${ci(3,4)}</p>
+<p style="margin-top:10px">它的赌注是：把一个家庭留住 3–5 小时——玩、吃、读、庆祝——并对整次到访变现，而不是靠一张 20 美元的门票。中国媒体直接称之为“把迪士尼装进商场”。${ci(4)}</p>
+</div>
+<div>
+<ul>
+<li><strong>游乐</strong>——攀爬、海洋球、水乐园、职业角色扮演（兽医、洗车、理发店）${ci(2,11)}</li>
+<li><strong>餐饮</strong>——亲子主题餐厅，通过餐饮代金券与门票绑定${ci(3)}</li>
+<li><strong>图书馆</strong>——中英文分级阅读“森林”${ci(2)}</li>
+<li><strong>派对 / 活动</strong>——专属生日派对房（利润中心）${ci(2)}</li>
+<li><strong>设计</strong>——唯想国际标志性的童话美学，构成品牌护城河${ci(2,8)}</li>
+</ul>
+</div>
+</div>
+<div class="callout">这对论点为何关键：该模式的经济性依赖于<strong>对“整个家庭、整天”的消费、跨四条营收腿一起变现</strong>，以及<strong>低廉的商场租金</strong>。一旦抽走廉价租金（纽约正是如此），这个模式就必须被重构，而非照搬。</div>
+`},
+
+{sec:"前言", title:"先说结论", dark:true, body:`
+<div class="kicker">核心结论 —— 若只读一页，请读这页</div>
+<h2>照搬奈尔宝在上东区算不过来账。一个更小、以会员制为核心的“改造版”或许可行——但那是一门高端生活方式生意，而非能返还基金的风投级机会。</h2>
+<div class="bb">
+<div class="bull">
+<h3>真正吸引人的地方</h3>
+<ul>
+<li><strong>上东区正是空白。</strong>$400–$800/月的家庭俱乐部热潮已经发生——但在下城/上西区，而非上东区${ci(14,15,16)}</li>
+<li><strong>付费意愿已被验证</strong>，且恰好落在该模式所需的高端价位${ci(14,15,16)}</li>
+<li><strong>杀死前辈的不是需求</strong>——而是地产与疫情${ci(20,21)}</li>
+<li><strong>设计是可拥有的护城河</strong>——唯想级别的美学在美国儿童场馆中稀缺${ci(2,8)}</li>
+</ul>
+</div>
+<div class="bear">
+<h3>为何很难 / 非风投级</h3>
+<ul>
+<li><strong>账算不过来。</strong>奈尔宝坪效约 $82/平方英尺；而上东区光租金就 $150–$300/平方英尺${ci(1,28)}</li>
+<li><strong>这个品类返不了基金。</strong>Camp.com 融了约 $1.2 亿仍在收缩${ci(43,44)}</li>
+<li><strong>纽约让付费游乐的免责声明无效</strong>（GOL §5-326）——结构性成本${ci(35)}</li>
+<li><strong>分区规划给业态设了上限</strong>——上东区叠加区按权利仅允许 3,000–5,000 平方英尺${ci(37)}</li>
+</ul>
+</div>
+</div>
+<div class="callout"><strong>建议：</strong>作为风投项目，放弃。作为一门高端经营性生意，在约 8,000–15,000 平方英尺（会员 + 派对 + 餐饮）下可行，但取决于三道闸门：深度打折的租约、能跑通的分区/用途分类、以及把纽约的责任风险计入成本。详见第 07 节。</div>
+`},
+
+{sec:"前言", title:"目录", dark:true, kind:"toc"},
+
+/* ===== 第 01 节 —— 对标模型 ===== */
+{kind:"divider", sec:"01 · 对标模型", secNo:"01", secColor:"sec01", h:"对标模型：奈尔宝", lede:"奈尔宝究竟是什么、它在中国的单店模型如何成立、谁在背后投资，以及为何这些经济数据是后续全部推演的基石。"},
+
+{sec:"01 · 对标模型", secClass:"sec01", title:"公司速览", body:`
+<div class="kicker">第 01 节 · 奈尔宝（奈尔宝家庭中心）</div>
+<h2>奈尔宝是一家由腾讯与 CMC 资本背书的高端家庭中心连锁：21 座城市、45 家门店，每店都是约 59,000 平方英尺的设计目的地。</h2>
+<div class="stat-row">
+<div class="stat-box"><div class="stat">45</div><div class="lbl">21 座城市 45 家旗舰店（最新数据；2022 年为 16 家）${ci(5)}</div></div>
+<div class="stat-box"><div class="stat">~5.9万</div><div class="lbl">单店典型面积（约 5,500 平方米；区间 4,000–8,000 平方米）${ci(1,6)}</div></div>
+<div class="stat-box"><div class="stat">~$490万</div><div class="lbl">单店年营收（¥3,000–4,000 万），净利率约 30%${ci(1)}</div></div>
+</div>
+<div class="cols">
+<div><ul>
+<li><strong>成立</strong>约 2015–2017 年；运营主体上海奈尔宝娱乐有限公司于 2015 年 12 月注册${ci(5,9)}</li>
+<li><strong>创始人 / 控制人</strong>——陈彦丹，持股约 54%${ci(5)}</li>
+<li><strong>目标客群</strong>——0–14 岁孩子的家庭；一二线城市中高收入${ci(3)}</li>
+</ul></div>
+<div><ul>
+<li><strong>投资方</strong>——CMC 资本（B 轮，逾 ¥1 亿，2019）；腾讯（战略，2020 年 12 月）；唐竹资本 + 博润（天使/A 轮）${ci(9,10,5)}</li>
+<li><strong>建店成本</strong>——单店约 ¥3,000 万（约 $420 万）${ci(1)}</li>
+<li><strong>设计</strong>——唯想国际（X+Living），设计总监李想${ci(2)}</li>
+</ul></div>
+</div>
+<div class="note">⚠ ¥3,000–4,000 万营收 / 30% 净利率来自 36氪/新浪的<em>搜索摘要</em>（原页直接抓取返回 403）。仅作方向性参考；这是缺口 H2，且是基石——见“关键缺口”。</div>
+`},
+
+{sec:"01 · 对标模型", secClass:"sec01", title:"奈尔宝做什么", body:`
+<div class="kicker">第 01 节 · 业态，具体而言</div>
+<h2>一张门票买到的是“一整天、全家”跨四条营收腿的体验——这与一张 20 美元门票的蹦床房恰恰相反。</h2>
+<div class="cols3">
+<div class="card"><h3>① 游乐</h3><p class="muted">攀爬结构、海洋球、水乐园、沙池，以及一座“职业小镇”——兽医诊所、洗车行、汽修、理发店——孩子在其中“挣”游戏币。${ci(2,11)}</p></div>
+<div class="card"><h3>② 亲子餐厅</h3><p class="muted">一个完整的主题正餐餐厅。门票核销自动发放“满 ¥200 减 ¥50”代金券，刻意把游乐客流导入餐饮消费。${ci(3)}</p></div>
+<div class="card"><h3>③ 阅读“森林”图书馆</h3><p class="muted">嵌入梦幻“波浪森林”书架景观中的中英文分级童书馆——游乐场的安静对照面。${ci(2)}</p></div>
+<div class="card"><h3>④ 生日派对与活动</h3><p class="muted">专属、可预订的派对房 + 打包活动服务——几乎是全球所有 FEC 模式中的高毛利利润中心。${ci(2)}</p></div>
+<div class="card"><h3>设计即产品</h3><p class="muted">唯想国际的粉彩童话美学赢得全球建筑媒体报道（ArchDaily、Designboom）。这套视觉本身<em>就是</em>差异化与社交传播引擎。${ci(2,8)}</p></div>
+<div class="card"><h3>零售（证据较弱）</h3><p class="muted">四条腿论点中的“+零售”最缺乏佐证；餐饮、派对、图书馆、游乐都有扎实来源，独立的零售营收腿则没有。缺口 H-retail。${ci(3)}</p></div>
+</div>
+`},
+
+{sec:"01 · 对标模型", secClass:"sec01", title:"定价与变现机制", body:`
+<div class="kicker">第 01 节 · 一次到访如何变现</div>
+<h2>门票刻意定得便宜（一大一小约 $22）；真正赚钱靠的是把这股客流转化为餐饮、派对与储值卡。</h2>
+<div class="cols">
+<div>
+<table>
+<tr><th>项目</th><th>价格（人民币）</th><th>约合美元</th></tr>
+<tr><td>单次（1 大 1 小）</td><td>¥158</td><td>~$22</td></tr>
+<tr><td>12 次套票（每次）</td><td>¥102.5</td><td>~$14</td></tr>
+<tr><td>“疯狂星期一”促销</td><td>¥79 +¥9.9 成人</td><td>~$12</td></tr>
+<tr><td>餐饮券触发条件</td><td>满 ¥200 → 减 ¥50</td><td>—</td></tr>
+</table>
+<div class="note">定价依据亲子会/福建商旅门店信息，2024。${ci(7)} 另有储值卡会员模式——也是最多消费投诉的来源（拒绝退款）。${ci(5)}</div>
+</div>
+<div>
+<p><strong>关键机制：</strong>$22 的门票是把一家人引进门的引流品。餐饮券随后把他们推向正餐；派对业务锁定高毛利的周末时段；储值卡提前回笼现金。${ci(3)}</p>
+<p style="margin-top:10px"><strong>人均消费是个缺口</strong>——我们能触及的来源中均无披露。而这恰是测算真实经济性最想要的数字。缺口 H2。</p>
+<div class="callout">对纽约的启示：$22 的门票扛不起纽约的租金。任何移植都必须翻转结构，让<strong>会员 + 派对 + 餐饮成为基本盘</strong>，而非附加项。</div>
+</div>
+</div>
+`},
+
+{sec:"01 · 对标模型", secClass:"sec01", title:"中国单店模型 —— 那个锚定数字", body:`
+<div class="kicker">第 01 节 · 全篇最重要的一个数字</div>
+<h2>奈尔宝的坪效大约是每平方英尺 $82 营收。记住这个数——整个移植问题都绕着它转。</h2>
+<div class="stat-row">
+<div class="stat-box"><div class="stat">~$490万</div><div class="lbl">单店营收（¥3,000–4,000 万中值）${ci(1)}</div></div>
+<div class="stat-box"><div class="stat">59,000</div><div class="lbl">单店平方英尺（约 5,500 平方米）${ci(1)}</div></div>
+<div class="stat-box"><div class="stat">~$82</div><div class="lbl">每平方英尺营收（推算）</div></div>
+</div>
+<div class="cols">
+<div><ul>
+<li><strong>$486 万 ÷ 59,000 平方英尺 ≈ $82/平方英尺。</strong>这是<em>偏低</em>的坪效——甚至低于美国室内游乐场的基准区间（$100–$300/平方英尺）。</li>
+<li><strong>它在中国成立，是因为租金便宜。</strong>商场用近乎零的基础租金或抽成模式争抢家庭中心这类主力店——家庭客流喂养整个商场。</li>
+<li><strong>$420 万建店、约 30% 净利率</strong>意味着单店净利约 $140 万、约 3 年现金回本——<em>在那种租金环境下</em>很有吸引力。${ci(1)}</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0"><strong>移植难题，一句话：</strong>$82/平方英尺的营收无法与 $150–$300/平方英尺的上东区租金共存。这个模式不是“复制起来贵”——在这个坪效下，它在交租之前、在付第一个员工工资之前，就已<strong>结构性亏损</strong>。</div>
+<p style="margin-top:12px" class="muted">这正是第 02 节把问题从“能否照搬奈尔宝？”改写为“能否把模式重构到 3–5 倍坪效？”的原因。</p>
+</div>
+</div>
+`},
+
+{sec:"01 · 对标模型", secClass:"sec01", title:"奈尔宝周围的品类", body:`
+<div class="kicker">第 01 节 · 这是一个品类，而非孤例</div>
+<h2>奈尔宝领跑着中国一个真实存在的高端家庭中心品类——与美兰、大白鲸、宝贝王并列——这降低了概念风险，也证明了可复制性。</h2>
+<div class="cols3">
+<div class="card"><h3>奈尔宝</h3><p class="muted">约 5.9万平方英尺 · 游乐+餐饮+图书馆+派对 · 约 $22 门票 · 腾讯/CMC 背书 · 21 城 45 店。${ci(5)}</p></div>
+<div class="card"><h3>美兰 Meland Club</h3><p class="muted">单馆约 3,000 平方米 · 多城（北京、深圳 6+、成都）· 北京两人门票约 ¥680（约 $94）· 被点名为奈尔宝的直接高端对手。${ci(11,12)}</p></div>
+<div class="card"><h3>大白鲸 Mr. Tree</h3><p class="muted">台湾起家的餐厅+游乐房混合业态；2016 进入香港；面积更小；港币 59–120 的清洁费/低消模式。${ci(13)}</p></div>
+</div>
+<p style="margin-top:14px">行业媒体把<strong>奈尔宝 + 美兰 + 宝贝王</strong>列为加速开店的头部，处在一个重资产（单店约 ¥3,000 万）的赛道里，并公开称之为一场“未来的迪士尼”豪赌、ROI “存在争议”。${ci(4,12)}</p>
+<div class="note">品类启示：这个概念在<em>中国</em>是可复制、有风投背书的。本 deck 要回答的，是其<em>经济性</em>能否扛过移植到美国地产的考验——而非它作为消费产品“能不能成”。在本土它显然成立。</div>
+`},
+
+/* ===== 第 02 节 —— 移植财务测算 ===== */
+{kind:"divider", sec:"02 · 财务测算", secNo:"02", secColor:"sec02", h:"移植的财务测算", lede:"核心压力测试。把奈尔宝的中国经济数据与上东区的租金、装修、人力、保险并排放。照搬版的生死在此见分晓——而它会死。"},
+
+{sec:"02 · 财务测算", secClass:"sec02", title:"核心问题，重新框定", body:`
+<div class="kicker">第 02 节 · 重新框定这场赌注</div>
+<h2>真正的问题不是“能否照搬奈尔宝？”——而是“能否把模式重构到其本土坪效的 3–5 倍，以扛过纽约地产？”</h2>
+<div class="cols">
+<div><p>奈尔宝的 $82/平方英尺，是<strong>廉价中国商场租金</strong>的产物，而非该概念的铁律。移植它意味着二选一：</p>
+<ul style="margin-top:10px">
+<li><strong>复制面积（约 5.9万平方英尺）→ 失败。</strong>你要在上东区背上 $900 万–1,800 万/年的租金，对应的却是奈尔宝坪效的约 $490 万营收。</li>
+<li><strong>在更小、更高坪效的面积上复制<em>概念</em> → 或许可行。</strong>8,000–15,000 平方英尺，会员制为核心，坪效高出 3–5 倍。</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">本节逐条拆解成本线——租金、装修、保险、人力——以说明<strong>为何照搬版是亏的</strong>，并据此设定改造版必须达到的目标坪效（第 07 节）。</div>
+<p class="muted" style="margin-top:12px">下文每个数字都对标美国 FEC、纽约施工和曼哈顿零售基准——而非奈尔宝，其成本处在另一套经济体系里。</p>
+</div>
+</div>
+`},
+
+{sec:"02 · 财务测算", secClass:"sec02", title:"致命账，逐项并排", dense:true, body:`
+<div class="kicker">第 02 节 · 中国经济数据 vs 上东区现实</div>
+<h2>在一比一照搬下，上东区光租金一项就可能超过奈尔宝的全部营收。这个模式在付人力之前就已经亏。</h2>
+<table>
+<tr><th>项目</th><th>奈尔宝（中国）</th><th>上东区照搬版（约 2.5万平方英尺）</th><th>来源</th></tr>
+<tr><td><strong>坪效</strong></td><td>~$82/平方英尺</td><td>美国 FEC 基准 $100–$300 常见（$450 顶部）</td><td>${ci(1,30)}</td></tr>
+<tr><td><strong>推算营收</strong></td><td>~$490万 @ 5.9万平方英尺</td><td>$250万–$750万 @ 2.5万平方英尺</td><td>推算</td></tr>
+<tr><td><strong>租金</strong></td><td>便宜 / 抽成</td><td><strong>$375万–$750万/年</strong>（$150–$300/平方英尺，打折后楼上空间）</td><td>${ci(28,29)}</td></tr>
+<tr><td><strong>装修资本开支</strong></td><td>~$420万（~$70/平方英尺）</td><td><strong>$750万–$1,000万+</strong>（纽约 $300–$400/平方英尺）</td><td>${ci(31)}</td></tr>
+<tr><td><strong>保险</strong></td><td>不适用</td><td><strong>$40万–$80万/年</strong>（投资额的 4–8%）</td><td>${ci(32)}</td></tr>
+<tr><td><strong>免责声明</strong></td><td>不适用</td><td><strong>在纽约无效（§5-326）</strong></td><td>${ci(35)}</td></tr>
+</table>
+<div class="callout">结论：照搬的奈尔宝在本土坪效约 <strong>$82/平方英尺</strong>，而上东区<em>光租金</em>就要 <strong>$150–$300/平方英尺</strong>。租金占营收将达 33–67%+，而健康 FEC 的目标是 ≤15–20%。<strong>单单租约一项就足以压垮模式。</strong></div>
+`},
+
+{sec:"02 · 财务测算", secClass:"sec02", title:"坪效，可视化", body:`
+<div class="kicker">第 02 节 · 为何这道差距就是全部故事</div>
+<h2>奈尔宝的坪效低于美国室内游乐基准——也远低于上东区租金所要求你创造的水平。</h2>
+<div class="barwrap">
+<div class="bar" style="background:#9FB0C6;width:24%">奈尔宝实际坪效 ~$82/平方英尺</div>
+<div class="bar" style="background:var(--cyan);width:38%">美国室内游乐区间 $100–$300/平方英尺</div>
+<div class="bar" style="background:var(--blue);width:62%">美国 FEC 顶部基准 ~$450/平方英尺</div>
+<div class="bar" style="background:var(--red);width:55%">上东区单租金负担 $150–$300/平方英尺（成本，非营收）</div>
+</div>
+<p style="margin-top:14px" class="muted">柱长仅为示意比例，并非同一坐标轴：青/蓝两柱是<em>营收</em>基准${ci(30)}；红柱是你在任何其他开支之前必须先覆盖的<em>租金成本</em>。${ci(28,29)}</p>
+<div class="callout">一个可行的上东区场馆，必须把营收做到蓝色区间（约 $300–$450/平方英尺）<strong>且同时</strong>把租金压到红色区间的底部。奈尔宝本土 $82/平方英尺的模式两者都做不到——这正是它必须被重构、而非照搬的原因。</div>
+`},
+
+{sec:"02 · 财务测算", secClass:"sec02", title:"上东区的租金现实", body:`
+<div class="kicker">第 02 节 · 约束性瓶颈</div>
+<h2>上东区临街一层零售约 $880/平方英尺；即便深度打折的楼上空间也要 $150–$300/平方英尺，且市场空置率低于 10%。</h2>
+<div class="cols">
+<div><ul>
+<li><strong>麦迪逊大道临街一层：</strong>约 $878/平方英尺/年（2025 Q2），街区区间 $400–$1,500。${ci(28,29)}</li>
+<li><strong>曼哈顿全街区均值：</strong>约 $697/平方英尺（2025，同比 +4%）——即便“平均”对大面积租户也是天价。${ci(29)}</li>
+<li><strong>唯一可行的是楼上/非临街空间，</strong>大致是一层租金的五至七折——但该参照来自 2015 年，且 2026 年未经核实（缺口 H1）。</li>
+<li><strong>市场紧张 = 租户无议价权：</strong>上东/上西区空置率低于 10%（2025 Q2），稀缺的 2万–3万平方英尺连片空间具有定价权。${ci(33)}</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">即便按宽松的 $150–$300/平方英尺、2.5 万平方英尺计算，租金就是 <strong>$375万–$750万/年</strong>——每月 $30万–$62.5万，尚未计入运营与债务偿付。单这一项就可能等于或超过场馆的可能营收。</div>
+<p class="muted" style="margin-top:12px"><strong>这是缺口 H1，且决定成败。</strong>任何投入资本之前，最高价值的一步尽调，就是拿到 1.5万–2.5万平方英尺连片空间的 2026 年上东区楼上租金硬参照。</p>
+</div>
+</div>
+`},
+
+{sec:"02 · 财务测算", secClass:"sec02", title:"装修、人力与保险", dense:true, body:`
+<div class="kicker">第 02 节 · 其余成本线</div>
+<h2>纽约是全美最贵的施工市场，最低时薪 $17，加上多诉讼环境与免责声明无效法，保险被推成一项实打实的开支。</h2>
+<div class="cols3">
+<div class="card"><h3>装修资本开支</h3><p class="muted">纽约餐厅装修 $300–$400/平方英尺${ci(31)}；2.5 万平方英尺的主题游乐floor + 商用厨房意味着 <strong>$750万–$1,000万+</strong>，且较全美 FEC 均值很可能偏低估。缺口 H5。</p></div>
+<div class="card"><h3>人力</h3><p class="muted">纽约最低时薪 <strong>$17</strong>（2026 年 1 月）；熟练“游乐看护”岗位挂牌 <strong>$25–$32/小时</strong>。高端场馆要同时养一支游乐团队 + 一支餐厅团队 + 管理层——双头重人力。</p></div>
+<div class="card"><h3>保险</h3><p class="muted">FEC/蹦床保险基准为<strong>总投资额的 4–8%</strong>${ci(32)} → 在约 $1,000 万项目上是 <strong>$40万–$80万/年</strong>。任何蹦床/攀爬元素会把保费抬高 2–3 倍。</p></div>
+</div>
+<div class="callout">人力问题背后藏着一道监管悬崖（第 05 节）：若“托管寄存”功能触发卫生法第 47 条托育许可，强制师生比会把人力从“娱乐”经济变成“托育”经济。把场馆设计为<strong>家长全程陪同</strong>以规避它。</div>
+<div class="note">来源：纽约餐厅装修${ci(31)}；保险${ci(32)}；时薪/师生比来自纽约州劳工局与 OCFS 指引（沿用研究结论；具体师生比待核实——缺口）。</div>
+`},
+
+{sec:"02 · 财务测算", secClass:"sec02", title:"为何照搬版是亏的", body:`
+<div class="kicker">第 02 节 · 本节结论</div>
+<h2>把各条线叠起来，一个 2.5 万平方英尺的照搬版仅为打平就需约 $1,300万–1,800万营收——大致是奈尔宝坪效经济能产出的 2–4 倍。</h2>
+<div class="cols">
+<div>
+<p class="muted" style="margin-bottom:8px"><strong>示意性年度成本叠加，2.5 万平方英尺照搬版：</strong></p>
+<table>
+<tr><th>成本线</th><th>低</th><th>高</th></tr>
+<tr><td>租金</td><td>$375万</td><td>$750万</td></tr>
+<tr><td>人力（游乐 + 餐饮 + 管理）</td><td>$300万</td><td>$500万</td></tr>
+<tr><td>保险</td><td>$40万</td><td>$80万</td></tr>
+<tr><td>餐饮成本、水电、营销、G&A</td><td>$250万</td><td>$400万</td></tr>
+<tr><td>$800万–1,000万建店的债务偿付</td><td>$100万</td><td>$150万</td></tr>
+<tr><td><strong>年度成本约计</strong></td><td><strong>~$1,065万</strong></td><td><strong>~$1,880万</strong></td></tr>
+</table>
+<div class="note">示意性、由分析师据上述各成本线搭建——非奈尔宝披露。仅作方向性参考。</div>
+</div>
+<div>
+<div class="callout" style="margin-top:0">要在 2.5 万平方英尺上覆盖约 $1,300 万的中值成本，你需要 <strong>约 $520/平方英尺</strong>的坪效——高于美国 FEC <em>顶部</em>基准、约为奈尔宝实际坪效的 6 倍。<strong>照搬版无法融资。</strong></div>
+<p style="margin-top:12px">这是核心发现。它没有杀死概念——它杀死的是<em>面积与业态</em>。第 03–06 节检验更小、会员制为核心的改造版能否达到所需坪效。第 07 节给出方案。</p>
+</div>
+</div>
+`},
+
+/* ===== 第 03 节 —— 纽约/上东区市场 ===== */
+{kind:"divider", sec:"03 · 纽约市场", secNo:"03", secColor:"sec03", h:"纽约 / 上东区市场", lede:"令人鼓舞的另一半。需求、付费意愿、竞争格局、上东区的具体空白，以及人口结构的逆风。"},
+
+{sec:"03 · 纽约市场", secClass:"sec03", title:"需求图景", body:`
+<div class="kicker">第 03 节 · 一股热潮已经发生</div>
+<h2>2024–25 年间，纽约的高端“家庭会员俱乐部”业态以 $400–$800/月起势——恰好验证了高端概念所需的那种付费意愿。</h2>
+<div class="cols">
+<div><ul>
+<li><strong>The Wonder</strong>（翠贝卡）—— 8,000 平方英尺，<strong>$450/月，全家一价</strong>，咖啡馆 + 教室 + 成人共享办公。${ci(14)}</li>
+<li><strong>Cocoon</strong> —— 在上西区扩出 <strong>14,000 平方英尺</strong>门店（攀岩、跑酷、艺术、烹饪），约 $380–600/月。${ci(15)}</li>
+<li><strong>Primary</strong>（翠贝卡）—— 5,300 平方英尺，创始会员 <strong>$680 → $800/月</strong>。${ci(16)}</li>
+<li><strong>Complete Playground</strong>（金融区）—— 45,000 平方英尺，“纽约最大室内游乐场”，咖啡馆 + 派对。${ci(17)}</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">市场已经<strong>验证了模式与价位</strong>——按高端健身房定价向家庭收取按月会员费。该业态正在<em>扩张</em>而非收缩，即便旧的“课程连锁”业态（Kidville）已死。</div>
+<p class="muted" style="margin-top:12px">关键提醒：每一家标杆新店都在<strong>下城或上西区</strong>。上东区——高收入年轻家庭密度最高的地方——却没有对应者。这是下一页的主题。</p>
+</div>
+</div>
+`},
+
+{sec:"03 · 纽约市场", secClass:"sec03", title:"竞争格局 —— 上东区到底有谁", dense:true, body:`
+<div class="kicker">第 03 节 · 给战场画地图</div>
+<h2>高端俱乐部热潮聚集在下城/上西区；上东区的选项更老、更小、且以课程为闸门——那里不存在大面积的游乐+餐饮+零售综合俱乐部。</h2>
+<table>
+<tr><th>运营方</th><th>位置</th><th>业态 / 面积</th><th>定价</th></tr>
+<tr><td><strong>The Wonder</strong></td><td>翠贝卡</td><td>会员俱乐部，8,000 平方英尺</td><td>$450/月/家庭${ci(14)}</td></tr>
+<tr><td><strong>Cocoon</strong></td><td>上西区（+ 翠贝卡）</td><td>会员俱乐部，14,000 平方英尺</td><td>约 $380–600/月${ci(15)}</td></tr>
+<tr><td><strong>Primary</strong></td><td>翠贝卡</td><td>会员俱乐部，5,300 平方英尺</td><td>$680–800/月${ci(16)}</td></tr>
+<tr><td><strong>Complete Playground</strong></td><td>金融区</td><td>游乐场+咖啡，45,000 平方英尺</td><td>会员 + 散客${ci(17)}</td></tr>
+<tr><td><strong>NY Kids Club</strong></td><td>上东区等</td><td>课程；散玩仅限报课学员</td><td>10 次 $225</td></tr>
+<tr><td><strong>Union Square Play</strong></td><td>上东区（东 84 街 245 号）</td><td>课程/散玩混合，5 岁以下</td><td>约 $45/课${ci(18)}</td></tr>
+</table>
+<div class="callout">启示：<strong>上东区只有更老、以课程为闸门、不成规模的选项。</strong>没人在那里经营完整的奈尔宝式“游乐 + 餐饮 + 派对 + 设计”目的地。在下城取胜的业态，恰恰在全城最富、孩子最密集的街区缺席。</div>
+<div class="note">任务简报中未能确认为现存上东区运营方的名字（The Picklebrook、Big & Tiny 纽约店、The Play Place）按缺口处理——见“关键缺口”。</div>
+`},
+
+{sec:"03 · 纽约市场", secClass:"sec03", title:"竞争作用力", body:`
+<div class="kicker">第 03 节 · 在这里真正决定胜负的是什么</div>
+<h2>竞争靠的是租约掌控与抗风险的营收结构，而非需求——这正是一个资本充足、选址得当的进入者能拿下上东区的原因。</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>产品差异化护城河低，地产护城河高。</strong>谁都能做软体游乐；几乎没人能在上东区以可行租金拿下 1万–1.5万平方英尺连片空间。选址掌控<em>本身</em>就是壁垒。</li>
+<li><strong>在位者不成规模、以课程为主</strong>——只要租金算得过来，目的地业态可在体验、设计和广度上击败它们。</li>
+<li><strong>转换成本由会员制驱动：</strong>一旦一个家庭把俱乐部纳入每周routine，留存就很黏——上东区的先发优势很重要。</li>
+<li><strong>约束性的竞争风险是外生的</strong>（丢租约、闭店冲击），而非某个对手——见“失败者坟场”。</li>
+</ul>
+</div>
+<div>
+<div class="pull">“Camp 与 Simon 宣布合作，扩张‘边逛边玩’模式”——即便最有钱的运营方，如今也要靠房东伙伴、而非自筹门店。<cite>StockTitan，2026${ci(45)}</cite></div>
+<div class="pull">CitiBabes——一场房东/合作公寓纠纷里“无辜的夹心人”——尽管有需求，仍在 13 年后关店。<cite>Tribeca Citizen，2018${ci(20)}</cite></div>
+<p class="muted">两个公开信号指向同一方向：<strong>地产才是战场</strong>，因此“伙伴/主力店租约结构”是一件竞争武器，而不只是一条成本线。</p>
+</div>
+</div>
+`},
+
+{sec:"03 · 纽约市场", secClass:"sec03", title:"市场空白", body:`
+<div class="kicker">第 03 节 · 机会在哪</div>
+<h2>上东区有已验证的付费意愿、有据可查的供给不足，以及没有“游乐+餐饮+设计”综合俱乐部——这是改造版奈尔宝最清晰的空白。</h2>
+<div class="cols3">
+<div class="card"><h3>已验证的付费意愿</h3><p class="muted">家庭已在下城为会员俱乐部支付 $380–$800/月、为兴趣课支付 $45/课——价格容忍度已确立。${ci(14,15,16)}</p></div>
+<div class="card"><h3>有据可查的供给不足</h3><p class="muted">课程/项目排队；街区学前班学位短缺（900+ 申请，约 ⅓ 被安置到区外）；雨天选项零散。${ci(19)}</p></div>
+<div class="card"><h3>没有综合目的地</h3><p class="muted">“咖啡 + 游乐 + 餐饮（+ 葡萄酒）”业态在布鲁克林和下城已被验证，却在上东区缺席——正是家庭中心要填的缺口。${ci(17)}</p></div>
+</div>
+<div class="callout">空白论点：<strong>需求稳健、已被验证，且在地理上被困住。</strong>上东区有客群、有价格容忍度；它缺的是目的地业态的供给。解决这一供给的约束在于地产与监管——而非需求。</div>
+`},
+
+{sec:"03 · 纽约市场", secClass:"sec03", title:"人口结构 —— 两股相反的力", body:`
+<div class="kicker">第 03 节 · 你必须承保的那道逆风</div>
+<h2>曼哈顿录得全美大县中最严重的 5 岁以下人口下滑——但上东区本身逆势而上，且拥有全城最富集的年轻家庭。</h2>
+<div class="bb">
+<div class="bear">
+<h3>空头 —— 萎缩的幼童基数</h3>
+<ul>
+<li><strong>曼哈顿 5 岁以下：自 2020 年 4 月 −18.9%</strong>——在 83 个美国大县中最陡。${ci(25)}</li>
+<li><strong>纽约市整体：−18.3%（约 10 万名儿童）</strong>，2020 年 4 月至 2023 年 7 月。${ci(24)}</li>
+<li>你将把一个儿童场馆开进一个结构性收缩的总市场里。</li>
+</ul>
+</div>
+<div class="bull">
+<h3>多头 —— 上东区是例外</h3>
+<ul>
+<li><strong>上东区（CD8 区）18 岁以下增至 33,594</strong>（2010–2020），逆全城跌势。${ci(26)}</li>
+<li><strong>上东区收入：</strong>平均约 $26.2万、中位约 $15.6万（2024）——全城付费意愿密度最高。${ci(27)}</li>
+<li>跌势已<strong>放缓至 2024 年约 −0.5%</strong>——接近企稳。${ci(25)}</li>
+</ul>
+</div>
+</div>
+<div class="callout">承保立场：不否认幼童下滑是真的，但这场赌注押的是<strong>上东区的富裕 + 密度抵消放缓中的宏观下滑。</strong>注意：上东区增长数字是 18 岁<em>以下</em>（2010–2020），并不能单独证明 2020 年后 6 岁以下队列增长——务必谨慎测算（缺口 H7）。</div>
+`},
+
+/* ===== 第 04 节 —— 失败者坟场 ===== */
+{kind:"divider", sec:"04 · 失败案例", secNo:"04", secColor:"sec04", h:"失败者坟场", lede:"高端纽约儿童概念此前死过。真正杀死它们的原因，比“单店模型差”更具体——也更有教益。"},
+
+{sec:"04 · 失败案例", secClass:"sec04", title:"坟场，以及它的教训", body:`
+<div class="kicker">第 04 节 · 向死者学习</div>
+<h2>三个最有据可查的失败，死于地产、一场疫情和过度扩张——而非需求疲软。这重新框定了你真正要管理的风险。</h2>
+<div class="cols3">
+<div class="card"><h3>CitiBabes（2018）</h3><p class="muted">SoHo 会员俱乐部（游乐 + 健身房 + 咖啡 + 派对），13 年历史。死于一场<strong>房东/合作公寓地产纠纷</strong>，让它无处可去——创始人称其为“被夹在中间的无辜者”。${ci(20)}</p></div>
+<div class="card"><h3>Apple Seeds（2020）</h3><p class="muted">Flatiron 室内游乐空间，约 13 年。在疫情封锁中<strong>永久关店</strong>——一个没有抗雨天营收的室内游乐业态；裁/休约 60 名员工，把音乐课转到线上。${ci(21)}</p></div>
+<div class="card"><h3>Kidville（2020）</h3><p class="muted">5 岁以下课程/游乐；靠加盟把门店从 7 扩到 43，签下 100 店印度协议，最终进入<strong>第 7 章清算</strong>——一条过度扩张曲线（根因未确证）。${ci(22,23)}</p></div>
+</div>
+<div class="callout">教训不是“需求疲软”，而是约束性风险在于<strong>（1）租约脆弱/掌控，和（2）营收过度集中</strong>。三死其二是外生冲击，打在低毛利、单一营收的业态上。这抬高了对租约结构、以及多元化、抗闭店营收结构的要求——而一个做对了的四条腿家庭中心，恰好提供这些。</div>
+`},
+
+/* ===== 第 05 节 —— 监管 ===== */
+{kind:"divider", sec:"05 · 监管", secNo:"05", secColor:"sec05", h:"监管雷区", lede:"三项纽约特有的事项，相比在别处建店，实质性改变了风险与成本结构：免责声明无效法、分区面积上限、以及托育许可的红线。"},
+
+{sec:"05 · 监管", secClass:"sec05", title:"GOL §5-326 —— 免责声明无效", dark:true, body:`
+<div class="tag risk">高优先级结构性风险</div>
+<h2>纽约法律使付费游乐/娱乐场所的免责声明无效。你无法通过签字免除核心付费游乐业务的过失责任。</h2>
+<div class="cols">
+<div><ul>
+<li><strong>GOL §5-326</strong> 以违反公共政策为由，使付费“游泳池、健身房、公共娱乐或游乐场所……或类似场所”的运营方与使用者之间的任何免责声明无效。${ci(35)}</li>
+<li>一个<strong>付费入场的儿童游乐场正好落在</strong>该法范围内——法院对蹦床公园适用的也是同一品类。${ci(36)}</li>
+<li><strong>家长签字也无法补救</strong>，且未成年人不能放弃自身权利。${ci(36)}</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">含义：在别处作为风险基石工具的标准行业伤前免责声明，在纽约<strong>对付费游乐核心不可执行</strong>。风险必须靠<strong>保险 + 运营安全 + 设计</strong>承担，而非纸面。这相对免责声明友好州永久抬高了保险成本，应计入每一份经营测算。</div>
+</div>
+</div>
+<div class="note">这是最重要的单条监管发现。它无法被绕过；它是在纽约经营的固定特征。</div>
+`},
+
+{sec:"05 · 监管", secClass:"sec05", title:"分区可能先于租金压垮业态", body:`
+<div class="kicker">第 05 节 · 一道闸门级的土地用途事项</div>
+<h2>在你要瞄准的那种上东区叠加区里，室内游乐用途按权利上限为 3,000–5,000 平方英尺——一个 1.5万–2.5万平方英尺的场馆需要更高密度地块、特殊许可、或不同的用途分类。</h2>
+<div class="cols">
+<div><ul>
+<li><strong>商业叠加区给游乐/娱乐用途设上限：</strong>按权利约 3,000 平方英尺（C1-1–4）/ 5,000 平方英尺（C1-5、C2）。${ci(37)}</li>
+<li><strong>用途组 12</strong>（大型娱乐）在 C1/C2 中<em>非</em>按权利允许——仅限 C4/C6/C7/C8/M 区。${ci(38)}</li>
+<li><strong>因此一个大型家庭中心需要三选一：</strong>更高密度地块（C4/C5/C6，在上东区住宅侧街几乎不存在）、城市规划委特殊许可（耗时耗钱）、或归类为<em>餐饮/零售带附属游乐</em>。</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">下城的俱乐部（Wonder 8千、Cocoon 1.4万、Complete Playground 4.5万）都<em>超过</em>游乐上限——所以它们落在更密的翠贝卡/金融区分区，或用了不同用途分类。<strong>在上东区，这是一道实打实的选址 + 土地用途律师闸门，而非细节。</strong></div>
+<p class="muted" style="margin-top:12px">缺口 H3：实际用途组分类取决于装修方案与具体地块。签约<em>之前</em>用纽约 ZoLa + 土地用途律师厘清。</p>
+</div>
+</div>
+`},
+
+{sec:"05 · 监管", secClass:"sec05", title:"托育红线与许可清单", dense:true, body:`
+<div class="kicker">第 05 节 · 守住两条线</div>
+<h2>让模式保持“家长陪同”以避开托育许可——然后清掉一套例行但实打实的许可清单。</h2>
+<div class="cols">
+<div>
+<h3 style="font-family:'Inter Tight','Noto Sans SC';font-size:14px;margin-bottom:8px">托育悬崖</h3>
+<ul>
+<li><strong>第 47 条</strong>许可在<strong>3 名及以上 6 岁以下儿童、每周 ≥5 小时、每年 &gt;30 天</strong>处于运营方监护时触发。${ci(39)}</li>
+<li><strong>家长在场监护</strong>的空间（家长陪同）<em>不属于</em>“托育”——无需第 47 条。${ci(39)}</li>
+<li>任何收费<strong>寄存托管</strong>功能都可能把你拉入师生比 + 指纹/背景核查 + 托育设施标准——即托育人力经济。</li>
+</ul>
+</div>
+<div>
+<h3 style="font-family:'Inter Tight','Noto Sans SC';font-size:14px;margin-bottom:8px">例行许可清单</h3>
+<ul>
+<li><strong>DOB + FDNY 集会场所</strong>——≥75 人时必需（游乐+餐厅场馆符合）。${ci(40)}</li>
+<li><strong>DOHMH 餐饮许可</strong> + 字母评级检查；商用厨房须独立满足卫生法。${ci(41)}</li>
+<li><strong>ADA 第三章</strong>——到游乐部件的无障碍通道与净空（非整片游乐面）。${ci(42)}</li>
+<li><strong>纽约州游乐设备许可</strong> + 若安装任何充气/机械设备，最低 $100 万责任险。${ci(53)}</li>
+</ul>
+</div>
+</div>
+<div class="callout">监管总体姿态：<strong>可行，但要在设计阶段就嵌入。</strong>家长陪同模式避开托育悬崖；许可清单是纽约标准的运营摩擦。真正左右这笔交易的两项，是 §5-326（成本）与分区（闸门）。</div>
+`},
+
+/* ===== 第 06 节 —— 风投回报 ===== */
+{kind:"divider", sec:"06 · 风投回报", secNo:"06", secColor:"sec06", h:"这是风投级机会吗？", lede:"对 Altis 视角而言的决定性问题。证据表明这个品类不产生幂律级结果——并清楚说明了原因。"},
+
+{sec:"06 · 风投回报", secClass:"sec06", title:"Camp.com —— 自然实验", body:`
+<div class="kicker">第 06 节 · 我们手上最清晰的证据</div>
+<h2>约 $1.2 亿风险资本投入了高端家庭体验模式——换来的是收缩，随后转向由房东补贴的扩张。</h2>
+<div class="cols">
+<div><ul>
+<li><strong>Camp（camp.com）</strong>从真正的 VC（RRE、Imaginary Ventures、Bullpen 等）融资约 $1.19–1.2 亿。${ci(43)}</li>
+<li>它正在<strong>关店</strong>——完全退出康涅狄格州（SoNo Collection）。${ci(44)}</li>
+<li>其生存策略转向<strong>轻资产的 Simon Property Group 商场合作</strong>——依靠房东，而非自筹门店。${ci(45)}</li>
+<li>Camp 最好理解为体验式零售/IP（玩具 + 沉浸式剧场），并非纯游乐场——而即便<em>那个</em>资金充裕的版本也举步维艰。</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">Camp 是“VC 的钱能否堆出高端家庭体验连锁”最干净的测试。目前的答案：<strong>$1.2 亿换来的是收缩，而非复利增长。</strong>该模式抗拒风投回报所需的资本效率与赢家通吃动态。</div>
+</div>
+</div>
+`},
+
+{sec:"06 · 风投回报", secClass:"sec06", title:"成规模的赢家并非风投级结果", dense:true, body:`
+<div class="kicker">第 06 节 · 价值实际累积在哪</div>
+<h2>成规模的成功是加盟商整合，以及历经数十年的重资产 FEC 连锁以个位数倍数卖给战略买家——而非一个高端门店上的幂律级风投回报。</h2>
+<table>
+<tr><th>案例</th><th>发生了什么</th><th>它告诉你什么</th></tr>
+<tr><td><strong>Unleashed Brands</strong></td><td>Urban Air + Snapology + The Little Gym 等；1,300+ 门店，系统销售额 $11 亿；2023 年被 PE 公司 Seidler 收购。${ci(46,48)}</td><td>价值累积到<strong>加盟商</strong>——靠加盟商的资本变现，而非门店运营方。</td></tr>
+<tr><td><strong>Main Event → Dave & Buster's</strong></td><td>约 50 店连锁以 <strong>$8.35 亿企业价值</strong>被收购（2022）。${ci(47)}</td><td>现实中的“赢”是<strong>以个位数营收倍数被战略整合</strong>，且在十余年资本开支之后。</td></tr>
+<tr><td><strong>CEC / Chuck E. Cheese</strong></td><td>在 2020 疫情停业中进入<strong>第 11 章破产保护</strong>。${ci(49)}</td><td>关于<strong>重租约、重资本开支</strong> FEC 经济在需求冲击下的经典警示。</td></tr>
+<tr><td><strong>Kidcreate（加盟）</strong></td><td>单店毛收入约 $25.6 万；单店盈利约 $3.6万–4.6万。${ci(50)}</td><td>单店经济是一门<strong>小生意</strong>，净利率约 10–20%，24–30 个月回本。${ci(51)}</td></tr>
+</table>
+<div class="callout">规律：该模式只能靠两条路扩张——（a）成为<strong>轻资产加盟商</strong>把资本开支转嫁出去，或（b）建一条<strong>历经数十年的重资本连锁</strong>卖给战略买家。一个上东区高端单店，再好，也是一门小倍数的经营/地产生意——不是能返还基金的标的。</div>
+`},
+
+{sec:"06 · 风投回报", secClass:"sec06", title:"会员制改变这道数学吗？", body:`
+<div class="kicker">第 06 节 · 经常性营收的问题</div>
+<h2>会员制改善现金流质量、让单店更好——但在物理容量封顶的会员基数面前，它无法制造幂律级规模。</h2>
+<div class="cols">
+<div><ul>
+<li><strong>每家庭 $400–$800/月的经常性收入</strong>平滑了周末扎堆、看天吃饭的门票问题——这是实打实的改善。${ci(52)}</li>
+<li>它让每个门店<strong>更可融资、成为更好的加盟单元</strong>——经常性营收为租约托底。</li>
+<li><strong>但是</strong>物理容量给单店会员基数封顶；你没法像 SaaS 席位那样加会员。</li>
+<li><strong>留存/流失/LTV 是一个完整的缺口</strong>——未找到运营方数据。整套经常性论点都押在没人给我们看过的留存上。缺口 H6。</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">结论：会员制是<strong>正确的设计选择</strong>，也是让改造版上东区场馆作为经营性生意可行的关键——但它改变的是现金流的<em>质量</em>，而非<em>天花板</em>。它无法把一个高端单店变成风投级结果。</div>
+</div>
+</div>
+`},
+
+/* ===== 第 07 节 —— 综合判断/建议 ===== */
+{kind:"divider", sec:"07 · 综合判断", secNo:"07", secColor:"sec07", h:"综合判断与建议", lede:"多头、空头、必须成立的前提、一个示意性改造版模型、最终建议、前瞻触发信号，以及承重的关键缺口。"},
+
+{sec:"07 · 综合判断", secClass:"sec07", title:"多头 vs 空头，同页对决", body:`
+<div class="kicker">第 07 节 · 把辩论摆明</div>
+<h2>一个改造后、以会员制为核心的上东区家庭中心，是一门可融资的经营性生意——还是一个漂亮的陷阱？</h2>
+<div class="bb">
+<div class="bull">
+<h3>多头</h3>
+<ul>
+<li>上东区是一个<strong>已验证、却被搁置的市场</strong>：$400–$800/月付费意愿已证、无综合业态对手。${ci(14,16)}</li>
+<li><strong>杀死前辈的不是需求</strong>——是地产与疫情；多元化的四条腿营收是解药。${ci(20,21)}</li>
+<li><strong>设计是可拥有的护城河</strong>，也是降低获客成本的社交引擎。${ci(2,8)}</li>
+<li><strong>会员 + 派对</strong>有望达到更小面积所需的 $300–$450/平方英尺坪效。</li>
+</ul>
+</div>
+<div class="bear">
+<h3>空头</h3>
+<ul>
+<li><strong>账只在深度租金折扣下才成立</strong>，而在空置率低于 10% 的市场里折扣未必存在。${ci(33)}</li>
+<li><strong>这个品类返不了基金</strong>——Camp 的 $1.2 亿是前车之鉴。${ci(43,44)}</li>
+<li><strong>纽约结构性抬高责任成本</strong>（§5-326），并可能在分区上卡住业态。${ci(35,37)}</li>
+<li><strong>幼童基数宏观萎缩</strong>；这场赌注得靠上东区的富裕来扛。${ci(25)}</li>
+</ul>
+</div>
+</div>
+<div class="callout">诚实的判断：<strong>对需求看多，对回报特性与地产看空。</strong>它可以同时是一门很好的经营性生意、和一笔糟糕的风险投资——而对 Altis 的基金视角而言，这一区别就是全部决策。</div>
+`},
+
+{sec:"07 · 综合判断", secClass:"sec07", title:"必须成立的前提", dense:true, body:`
+<div class="kicker">第 07 节 · 把前提条件摆明</div>
+<h2>哪怕是改造版要成立，下面六条必须全部成立——而第一条是决定性的。</h2>
+<table>
+<tr><th>#</th><th>必须成立</th><th>为何承重</th></tr>
+<tr><td>1</td><td><strong>深度折扣的租约</strong>——楼上/主力店租金远低于 $150–$300/平方英尺，最好附带房东装修补贴或类抽成</td><td>没有它，其余都无意义——租金是致命线</td></tr>
+<tr><td>2</td><td><strong>坪效重构到约 $300–$450/平方英尺</strong>，靠会员 + 派对 + 餐饮</td><td>奈尔宝本土坪效的 3–5 倍是生存门槛</td></tr>
+<tr><td>3</td><td><strong>分区/用途组在具体地块上跑通</strong>（更密分区或餐饮/零售+附属游乐分类）</td><td>3千–5千的游乐上限可能让业态非按权利违法</td></tr>
+<tr><td>4</td><td><strong>“家长陪同”模式守得住</strong>——无寄存触发</td><td>规避第 47 条托育人力经济</td></tr>
+<tr><td>5</td><td><strong>纽约责任成本计入</strong>——保险 + 安全设计吸收 §5-326 缺口</td><td>无法签字免除的结构性纽约成本</td></tr>
+<tr><td>6</td><td><strong>会员留存已证强劲</strong>，且上东区富裕抵消幼童下滑</td><td>经常性营收基本盘有赖于此（目前是缺口）</td></tr>
+</table>
+<div class="callout">尽调排序：<strong>在花真金白银之前，先解决 #1 与 #3。</strong>一份对折扣、分区正确空间的已签意向书（LOI），能把这从一个论点变成一笔交易；找不到这样的空间，本身就是答案。</div>
+`},
+
+{sec:"07 · 综合判断", secClass:"sec07", title:"一个示意性改造版模型", dense:true, body:`
+<div class="kicker">第 07 节 · 更小的业态算得过来吗？—— 草算</div>
+<h2>一个约 12,000 平方英尺、会员制为核心的俱乐部，若租金维持在 $150/平方英尺附近，有望覆盖成本。但安全边际很薄、且高度依赖租金。</h2>
+<div class="cols">
+<div>
+<p class="muted" style="margin-bottom:6px"><strong>示意性营收（12,000 平方英尺）：</strong></p>
+<table>
+<tr><th>营收线</th><th>假设</th><th>年度</th></tr>
+<tr><td>会员</td><td>500 家庭 × $600/月</td><td>$360万</td></tr>
+<tr><td>生日派对</td><td>8/周 × $1,500 × 50 周</td><td>$60万</td></tr>
+<tr><td>餐饮</td><td>咖啡/餐厅净额</td><td>$120万</td></tr>
+<tr><td>散客 / 活动 / 零售</td><td>—</td><td>$60万</td></tr>
+<tr><td><strong>营收</strong></td><td><strong>~$500/平方英尺</strong></td><td><strong>~$600万</strong></td></tr>
+</table>
+</div>
+<div>
+<p class="muted" style="margin-bottom:6px"><strong>示意性成本：</strong></p>
+<table>
+<tr><th>成本线</th><th>假设</th><th>年度</th></tr>
+<tr><td>租金</td><td>$150/平方英尺</td><td>$180万</td></tr>
+<tr><td>人力</td><td>游乐 + 餐饮 + 管理</td><td>$220万</td></tr>
+<tr><td>餐饮成本 + 运营 + G&A</td><td>—</td><td>$100万</td></tr>
+<tr><td>保险</td><td>§5-326 加载</td><td>$30万</td></tr>
+<tr><td>债务偿付</td><td>约 $400万–500万建店</td><td>$50万</td></tr>
+<tr><td><strong>成本</strong></td><td>—</td><td><strong>~$580万</strong></td></tr>
+</table>
+</div>
+</div>
+<div class="callout"><strong>约 $20 万示意性经营利润——薄如刀刃，且完全由租金驱动。</strong>若租金升到 $250/平方英尺（$300万），则约亏 $120 万。模式的生死系于租约条款和能否凑够 500 名付费会员。这是用于压力测试可行性的演算，<em>而非</em>预测。</div>
+`},
+
+{sec:"07 · 综合判断", secClass:"sec07", title:"建议", dark:true, body:`
+<div class="kicker">第 07 节 · 最终判断</div>
+<h2>作为风投（返还基金）标的，放弃。仅在约 8,000–15,000 平方英尺、且租约与分区两道闸门厘清之后，作为一门高端经营性生意推进。</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>别建 5.9 万平方英尺的大box。</strong>建一个 <strong>8,000–15,000 平方英尺、会员制为核心的俱乐部</strong>：经常性会员（$500–$800/月）作基本盘、生日派对引擎作利润中心、整合餐饮作抗闭店的一条腿、奈尔宝级设计作护城河。</li>
+<li><strong>对 LP 诚实定位：</strong>一门高端经营/生活方式生意，后续可选小规模加盟/整合路径——<em>而非</em>幂律级风投。</li>
+<li><strong>若使命是风投回报：放弃。</strong>若有意做一门旗舰经营性生意、或一笔地产相邻的玩法，则进入闸门检验。</li>
+</ul>
+</div>
+<div>
+<div class="callout" style="margin-top:0">投入任何资本前的两步尽调：<strong>(H1)</strong> 一个 1万–1.5万平方英尺连片空间的 2026 年上东区楼上租金硬参照，和 <strong>(H2)</strong> 奈尔宝的真实财务。两者目前都靠弱来源，而整套测算都绕着它们转。一份对折扣、分区正确空间的已签 LOI，才是真正的“干/不干”分水岭。</div>
+</div>
+</div>
+`},
+
+{sec:"07 · 综合判断", secClass:"sec07", title:"持续关注", body:`
+<div class="kicker">第 07 节 · 前瞻触发信号</div>
+<h2>五个信号会把它从“有意思”推向“可执行”——或将其否决。</h2>
+<ul>
+<li><strong>一个折扣、分区正确的上东区空间出现</strong>——1万–1.5万平方英尺楼上连片、≤$150/平方英尺、带房东装修补贴。这是成败触发信号。</li>
+<li><strong>下城俱乐部公布（或外泄）留存/单店数据</strong>——强会员留存验证经常性基本盘；弱留存则否决。</li>
+<li><strong>曼哈顿 5 岁以下转正</strong>（正在向零放缓）——会移除人口结构的压顶逆风。${ci(25)}</li>
+<li><strong>某上东区对手率先出手</strong>——Union Square Play、Cocoon 或新进入者在上东区扩张，会压缩这块空白。</li>
+<li><strong>奈尔宝或美兰释放美国/国际扩张信号</strong>——会彻底改变“自建 vs 合作”的算盘（当前不在范围内，但值得设常备预警）。</li>
+</ul>
+`},
+
+{sec:"07 · 综合判断", secClass:"sec07", title:"承重的关键缺口", dense:true, body:`
+<div class="tag hole">一级交付物 —— 投钱前必须解决</div>
+<h2>七个缺口支撑着本分析。前两个是整套测算绕着转的关键。</h2>
+<table>
+<tr><th>#</th><th>缺口</th><th>从何解决</th><th>置信度</th></tr>
+<tr><td>H1</td><td><strong>1万–2.5万平方英尺连片的上东区楼上租金（2026）</strong>——目前仅锚定于 2015 年折扣经验值</td><td>CBRE/JLL/REBNY 上东区子市场表；CoStar 实时挂牌</td><td>低</td></tr>
+<tr><td>H2</td><td><strong>奈尔宝真实单店营收/利润率</strong>——来自 36氪/新浪搜索摘要（原页 403）</td><td>大众点评人均字段；中国休闲/餐饮专家访谈</td><td>低–中</td></tr>
+<tr><td>H3</td><td><strong>具体上东区地块的用途组分类</strong></td><td>纽约 ZoLa + 土地用途律师对该地址的意见</td><td>低–中</td></tr>
+<tr><td>H4</td><td><strong>纽约一般责任 + 儿童伤害保险报价</strong>（考虑 §5-326）</td><td>专业休闲险经纪人</td><td>低</td></tr>
+<tr><td>H5</td><td><strong>纽约主题 FEC 装修每平方英尺造价</strong>（相对普通餐厅）</td><td>纽约总包 FEC 案例 / 供应商报价</td><td>低</td></tr>
+<tr><td>H6</td><td><strong>会员留存 / 流失 / LTV</strong>（家庭俱乐部模式）</td><td>运营方访谈（Wonder/Cocoon/Primary 前员工）</td><td>暂无</td></tr>
+<tr><td>H7</td><td><strong>上东区 6 岁以下儿童家庭数（计数）</strong></td><td>上东区 ZCTA / CD8 区的普查 ACS B09001</td><td>低</td></tr>
+</table>
+<div class="callout">缺口是交付物，不是要遮掩的窟窿。把它们连同“如何解决”一并申明，比给一个我们站不住的自信数字更有价值。<strong>H1 与 H2 是任何投入前的闸门级尽调。</strong></div>
+`},
+
+/* ===== 附录 ===== */
+{sec:"附录", title:"资料来源", kind:"sources1"},
+{sec:"附录", title:"资料来源（续）", kind:"sources2"},
+
+{sec:"附录", title:"方法论与局限", body:`
+<div class="kicker">本 deck 如何搭建 —— 以及哪些该存疑</div>
+<h2>五路并行的网络研究、逐条标注来源与日期、对缺口申明而非填补。其中两项输入既弱又承重——请据此对待。</h2>
+<div class="cols">
+<div><ul>
+<li><strong>方法：</strong>五路展开的研究角度（对标模型、纽约市场+坟场、单店经济、监管、风投对标），各自返回带日期、带来源的结论与明确缺口；以“租金 vs 营收”测算为核心、对抗式地综合。</li>
+<li><strong>所有来源均为公开来源</strong>——无专有专家访谈。无需匿名化；每条引用都链接到公开来源。</li>
+<li><strong>汇率：</strong>人民币→美元 ≈ 7.2（2026 年 6 月）。</li>
+</ul></div>
+<div><ul>
+<li><strong>来源扎实：</strong>Camp 融资、CEC 破产、Main Event/D&B、Unleashed/Seidler、GOL §5-326、纽约分区/许可、曼哈顿普查数据（SEC、PR 通稿、NYC.gov、OSC、普查）。</li>
+<li><strong>弱且承重：</strong>⚠ 奈尔宝中国财务（中文页面 403，沿用搜索摘要——H2）与上东区楼上租金（2015 折扣经验值——H1）。</li>
+<li><strong>部分 URL 为研究代理采集所得</strong>，少数为付费墙/403；对外引用前请先核实。</li>
+</ul></div>
+</div>
+<div class="note">非主线品类：这是一项消费/家庭娱乐研究，并非 the-tool 的 AI 赛道，因此未跑 AI 赛道的 corpus/storyline lint。它遵循的是 deck 的设计与引用纪律，而非 AI 流水线 schema。</div>
+`},
+
+{sec:"附录", title:"法律声明", dark:true, body:`
+<div class="kicker">法律声明</div>
+<h2>仅供 Altis 内部尽调讨论使用。</h2>
+<p>本文件为初步研究综合，供内部评估之用。它不构成投资建议、要约或招揽。标注为示意的数字为分析师构建的情景，而非预测或公司披露。关键输入——尤其是奈尔宝财务与上东区商业租金——未经核实，已标注为缺口；任何资本决策前必须独立确认。第三方数据来自被认为可靠的公开来源，但未经独立审计。公司与品牌名称仅用于分析与识别。</p>
+`},
+
+{sec:"附录", title:"致谢", dark:true, kind:"thanks"},
+];
+
+/* ---------- 渲染 ---------- */
+const deck=document.getElementById('deck');
+function slideHTML(s,i){
+  if(s.kind==="cover"){
+    return `<section class="slide dark cover" data-title="封面" data-sec="前言">
+      <div class="cover-inner">
+        <div class="cover-eyebrow">Altis · 尽职调查 —— 研究员完整版</div>
+        <h1>奈尔宝 → 纽约上东区</h1>
+        <div class="sub">中国高端“家庭中心”模式能否移植到曼哈顿、成为一门独立的纽约生意？这是一份深度优先、全程标注来源、写给对该领域完全陌生读者的研读。</div>
+        <div class="meta">对标案例：奈尔宝（奈尔宝家庭中心），上海 · 论点：自建纽约版，而非投资奈尔宝<br/>呈送 stanley@altis.vc · 2026-06-13 · 约 45 页 · 每条主张均有引用</div>
+      </div></section>`;
+  }
+  if(s.kind==="toc"){
+    return `<section class="slide dark" data-title="目录" data-sec="前言"><div class="slide-inner"><div class="kicker">目录</div><div id="tocSlide"></div></div></section>`;
+  }
+  if(s.kind==="divider"){
+    return `<section class="slide dark divider ${s.secColor}" data-title="${s.h}" data-sec="${s.sec}">
+      <div class="divider-inner"><div class="big">第 ${s.secNo} 节</div><h1>${s.h}</h1><div class="lede">${s.lede}</div></div></section>`;
+  }
+  if(s.kind==="sources1"||s.kind==="sources2"){
+    const half=Math.ceil(CITATIONS.length/2);
+    const from=s.kind==="sources1"?0:half, to=s.kind==="sources1"?half:CITATIONS.length;
+    let items='';
+    for(let n=from;n<to;n++){const c=CITATIONS[n];items+=`<div class="s"><b>[${n+1}]</b> ${c.t}. <a href="${c.u}" target="_blank" style="color:var(--blue)">${c.u.replace(/^https?:\/\//,'')}</a> · ${c.d}${c.note?' · <em>'+c.note+'</em>':''}</div>`;}
+    const lbl=s.kind==="sources1"?('资料来源 I —— 引用 [1]–['+half+']'):('资料来源 II —— 引用 ['+(half+1)+']–['+CITATIONS.length+']');
+    return `<section class="slide" data-title="${s.title}" data-sec="附录"><div class="slide-inner"><div class="kicker">${lbl}</div><div class="srcs">${items}</div></div></section>`;
+  }
+  if(s.kind==="thanks"){
+    return `<section class="slide dark" data-title="致谢" data-sec="附录"><div class="cover-inner"><div class="cover-eyebrow">Altis</div><h1 style="font-size:38px">问题与下一步</h1><div class="sub">建议的下一步动作：(1) 拿到一个 2026 年上东区楼上租金硬参照 [H1]；(2) 委托一次中文深挖或专家访谈，弄清奈尔宝真实单店经济 [H2]；(3) 物色一个折扣、分区正确的 1万–1.5万平方英尺上东区空间，把论点转成 LOI。</div></div></section>`;
+  }
+  const cls=s.dark?'slide dark':'slide';
+  const sc=s.secClass?(' '+s.secClass):'';
+  const dense=s.dense?' dense':'';
+  return `<section class="${cls}${sc}${dense}" data-title="${s.title}" data-sec="${s.sec||''}"><div class="slide-inner">${s.body}</div></section>`;
+}
+deck.innerHTML=SLIDES.map(slideHTML).join('');
+
+/* ---------- TOC 构建 ---------- */
+const slidesEls=[...deck.querySelectorAll('.slide')];
+const tocList=document.getElementById('tocList');
+const tocSidebar=document.getElementById('tocSidebar');
+const tocBtns=[];
+let lastSec=null;
+slidesEls.forEach((el,i)=>{
+  const sec=el.getAttribute('data-sec')||'';
+  const title=el.getAttribute('data-title')||'';
+  if(sec!==lastSec){
+    const h=document.createElement('div');h.className='toc-section-header';h.textContent=sec;
+    tocList.appendChild(h);lastSec=sec;
+  }
+  const short=title.length>20?title.slice(0,19)+'…':title;
+  const btn=document.createElement('button');
+  btn.className='toc-item-btn nested';
+  btn.innerHTML=`<span class="toc-dot"></span><span class="toc-item-label">${short}</span><span class="toc-num">${i+1}</span>`;
+  btn.addEventListener('click',()=>goSlide(i));
+  tocList.appendChild(btn);
+  tocBtns.push(btn);
+});
+// 复制到“目录”页
+const tocSlide=document.getElementById('tocSlide');
+if(tocSlide){
+  let cs='<div style="column-count:3;column-gap:24px;margin-top:4px">';let ls=null;
+  slidesEls.forEach((el,i)=>{
+    const sec=el.getAttribute('data-sec')||'';const title=el.getAttribute('data-title')||'';
+    if(sec!==ls){cs+=`<div class="toc-section-header" style="color:var(--cyan);margin:9px 0 3px;break-inside:avoid;-webkit-column-break-inside:avoid">${sec}</div>`;ls=sec;}
+    cs+=`<a data-i="${i}" style="display:block;color:#C7D2E2;text-decoration:none;font-size:10.5px;line-height:1.5;padding:0;break-inside:avoid;-webkit-column-break-inside:avoid">${String(i+1).padStart(2,'0')} · ${title}</a>`;
+  });
+  cs+='</div>';
+  tocSlide.innerHTML=cs;
+}
+
+/* ---------- 导航 ---------- */
+let cur=0;
+function goSlide(i){cur=Math.max(0,Math.min(slidesEls.length-1,i));slidesEls[cur].scrollIntoView({behavior:'smooth'});}
+document.getElementById('next').onclick=()=>goSlide(cur+1);
+document.getElementById('prev').onclick=()=>goSlide(cur-1);
+(tocSlide?[...tocSlide.querySelectorAll('a')]:[]).forEach(a=>{
+  a.onclick=()=>goSlide(+a.getAttribute('data-i'));
+});
+// 滚动时追踪当前页
+const io=new IntersectionObserver((ents)=>{
+  ents.forEach(e=>{if(e.isIntersecting){
+    cur=slidesEls.indexOf(e.target);
+    document.getElementById('pageno').textContent=`${cur+1} / ${slidesEls.length}`;
+    const dark=e.target.classList.contains('dark');
+    document.getElementById('nav').classList.toggle('on-dark',dark);
+    tocSidebar.classList.toggle('on-dark',dark);
+    tocBtns.forEach((b,idx)=>b.classList.toggle('active',idx===cur));
+    const ab=tocBtns[cur];
+    if(ab)ab.scrollIntoView({block:'nearest'});
+  }});
+},{threshold:0.55});
+slidesEls.forEach(el=>io.observe(el));
+// 键盘
+window.addEventListener('keydown',e=>{
+  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();goSlide(cur+1);}
+  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();goSlide(cur-1);}
+});
+// 滚轮 —— 每次手势一页（必须：突发/惯性尾抑制）
+let wheelLock=false,wheelTimer=null;
+deck.addEventListener('wheel',e=>{
+  e.preventDefault();
+  if(wheelLock)return;
+  if(Math.abs(e.deltaY)<8)return;
+  wheelLock=true;
+  goSlide(cur+(e.deltaY>0?1:-1));
+  clearTimeout(wheelTimer);
+  wheelTimer=setTimeout(()=>{wheelLock=false;},700);
+},{passive:false});
+document.getElementById('pageno').textContent=`1 / ${slidesEls.length}`;
+</script>
+</body>
+</html>

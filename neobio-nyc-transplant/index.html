@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neobio → Upper East Side — Transplant Diligence (Researcher Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#060D1A; --blue:#015AE9; --cyan:#01B2F4;
+    --bg:#F8F9FA; --card:#FFFFFF; --border:#E8EAF0;
+    --text:#0A1424; --muted:#5A6577; --green:#0E8A4F; --red:#C23B3B; --amber:#B97400;
+    --maxw:1000px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:var(--navy);-webkit-font-smoothing:antialiased}
+  .deck{scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh;scroll-behavior:smooth}
+  .slide{height:100vh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center;background:var(--bg);border-top:4px solid transparent}
+  .slide.dark{background:var(--navy);color:#fff}
+  .slide-inner{width:100%;max-width:var(--maxw);margin:0 auto;padding:54px 64px;margin-left:calc(50% - 430px)}
+  .sec01{border-top-color:var(--blue)} .sec02{border-top-color:var(--cyan)}
+  .sec03{border-top-color:var(--blue)} .sec04{border-top-color:var(--navy)}
+  .sec05{border-top-color:var(--cyan)} .sec06{border-top-color:var(--blue)}
+  .sec07{border-top-color:var(--cyan)}
+  h1{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.04}
+  h2{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:27px;letter-spacing:-0.015em;line-height:1.16;margin-bottom:16px}
+  .slide.dark h2{color:#fff}
+  .kicker{font-family:'Inter Tight',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+  .slide.dark .kicker{color:var(--cyan)}
+  p{font-size:14px;line-height:1.55;color:var(--text)}
+  .slide.dark p{color:#D7DEEA}
+  .muted{color:var(--muted)} .slide.dark .muted{color:#9FB0C6}
+  ul{list-style:none} li{font-size:13.5px;line-height:1.5;margin-bottom:9px;padding-left:16px;position:relative;color:var(--text)}
+  .slide.dark li{color:#D7DEEA}
+  li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+  .slide.dark li:before{background:var(--cyan)}
+  li strong{color:var(--text);font-weight:700} .slide.dark li strong{color:#fff}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px}
+  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:6px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:16px 18px}
+  .slide.dark .card{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.14)}
+  .card h3{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em}
+  .slide.dark .card h3{color:#fff}
+  .stat{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.02em;color:var(--blue);line-height:1}
+  .slide.dark .stat{color:var(--cyan)}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+  .stat-box{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:14px 16px}
+  .slide.dark .stat-box{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.14)}
+  .stat-box .lbl{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.3}
+  .slide.dark .stat-box .lbl{color:#9FB0C6}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)}
+  .slide.dark th,.slide.dark td{border-bottom-color:rgba(255,255,255,0.14)}
+  .slide.dark th{color:#9FB0C6} .slide.dark td{color:#D7DEEA}
+  td strong{font-weight:700}
+  .bb{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .bull,.bear{border-radius:4px;padding:16px 18px}
+  .bull{background:rgba(14,138,79,0.08);border:1px solid rgba(14,138,79,0.3)}
+  .bear{background:rgba(194,59,59,0.07);border:1px solid rgba(194,59,59,0.28)}
+  .slide.dark .bull{background:rgba(14,138,79,0.16);border-color:rgba(46,200,120,0.4)}
+  .slide.dark .bear{background:rgba(194,59,59,0.18);border-color:rgba(240,120,120,0.42)}
+  .bull h3,.bear h3{font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px}
+  .bull h3{color:var(--green)} .bear h3{color:var(--red)}
+  .slide.dark .bull h3{color:#54d894} .slide.dark .bear h3{color:#f08a8a}
+  .bull li:before{background:var(--green)} .bear li:before{background:var(--red)}
+  .slide.dark .bull li,.slide.dark .bear li{color:#EAF0F7}
+  .callout{margin-top:14px;background:var(--navy);color:#fff;border-radius:4px;padding:14px 18px;font-size:13px;line-height:1.5}
+  .callout strong{color:var(--cyan)}
+  .slide.dark .callout{background:rgba(1,178,244,0.12);border:1px solid rgba(1,178,244,0.35)}
+  .pull{border-left:3px solid var(--cyan);padding:8px 0 8px 16px;margin:10px 0;font-size:13px;font-style:italic;color:var(--text);line-height:1.5}
+  .slide.dark .pull{color:#D7DEEA}
+  .pull cite{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:6px}
+  .slide.dark .pull cite{color:#9FB0C6}
+  .cite{font-size:9px;vertical-align:super;line-height:0}
+  .cite a{color:var(--blue);text-decoration:none;font-weight:600}
+  .slide.dark .cite a{color:var(--cyan)}
+  .cite a:hover{text-decoration:underline}
+  .tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:3px 8px;border-radius:3px;margin-bottom:8px}
+  .tag.hole{background:rgba(185,116,0,0.13);color:var(--amber);border:1px solid rgba(185,116,0,0.3)}
+  .tag.risk{background:rgba(194,59,59,0.1);color:var(--red);border:1px solid rgba(194,59,59,0.3)}
+  .pageno{position:fixed;bottom:16px;right:22px;font-size:11px;color:var(--muted);z-index:40;font-family:'Inter Tight'}
+  .slide.dark ~ .pageno{color:#fff}
+  /* TOC sidebar — left gutter, LessWrong-style typographic (canonical pattern) */
+  .toc-trigger{position:fixed;left:0;top:0;bottom:0;width:calc(50% - 510px);z-index:59}
+  .toc-sidebar{position:fixed;left:calc(50% - 690px);top:50%;transform:translateY(-50%);width:170px;z-index:60;
+    opacity:0;transition:opacity .35s ease;pointer-events:none;max-height:90vh;overflow-y:auto;scrollbar-width:none}
+  .toc-sidebar::-webkit-scrollbar{display:none}
+  .toc-trigger:hover ~ .toc-sidebar,.toc-sidebar:hover{opacity:1;pointer-events:auto}
+  .toc-list{padding:0}
+  .toc-item-btn{display:flex;align-items:flex-start;gap:0.5rem;width:100%;padding:3px 0;border:none;background:none;cursor:pointer;text-align:left}
+  .toc-item-btn .toc-dot{width:4px;height:4px;border-radius:50%;background:var(--border);margin-top:6px;flex-shrink:0;transition:background .2s,transform .2s}
+  .toc-item-btn.active .toc-dot{background:var(--blue);transform:scale(1.6)}
+  .toc-item-btn:hover .toc-dot{background:var(--muted)}
+  .toc-item-label{font-size:11.5px;line-height:1.4;color:var(--muted);font-weight:400;transition:color .15s}
+  .toc-item-btn.active .toc-item-label{color:var(--text);font-weight:600}
+  .toc-item-btn:hover .toc-item-label{color:var(--text)}
+  .toc-item-btn .toc-num{font-size:9px;color:#A6B0C0;margin-left:auto;padding-left:0.5rem;flex-shrink:0;margin-top:4px}
+  .toc-item-btn.nested{padding-left:0.75rem}
+  .toc-item-btn.nested .toc-item-label{font-size:10.5px}
+  .toc-item-btn.nested .toc-dot{width:3px;height:3px;margin-top:5.5px}
+  .toc-section-header{font-family:'Inter Tight',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue);padding:9px 0 3px;margin:0}
+  .toc-section-divider{height:6px}
+  /* dark-slide legibility variant */
+  .toc-sidebar.on-dark .toc-item-label{color:#9FB0C6}
+  .toc-sidebar.on-dark .toc-item-btn.active .toc-item-label{color:#fff}
+  .toc-sidebar.on-dark .toc-item-btn:hover .toc-item-label{color:#fff}
+  .toc-sidebar.on-dark .toc-item-btn .toc-dot{background:rgba(255,255,255,0.28)}
+  .toc-sidebar.on-dark .toc-item-btn.active .toc-dot{background:var(--cyan)}
+  .toc-sidebar.on-dark .toc-section-header{color:var(--cyan)}
+  .toc-sidebar.on-dark .toc-item-btn .toc-num{color:#6E7E93}
+  @media(max-width:1280px){.toc-sidebar,.toc-trigger{display:none}}
+  /* nav arrows */
+  .nav{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
+  .nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,0.9);cursor:pointer;font-size:15px;color:var(--navy);display:flex;align-items:center;justify-content:center;transition:.15s}
+  .nav button:hover{background:#fff;border-color:var(--blue)}
+  .nav.on-dark button{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff}
+  .nav.on-dark button:hover{background:rgba(255,255,255,0.22)}
+  /* cover */
+  .cover-inner{margin-left:calc(50% - 430px);max-width:760px;padding:54px 64px}
+  .cover-eyebrow{font-family:'Inter Tight';font-size:13px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px}
+  .cover h1{font-size:50px;color:#fff;margin-bottom:18px}
+  .cover .sub{font-size:17px;color:#AEBDD2;line-height:1.5;max-width:640px}
+  .cover .meta{margin-top:30px;font-size:12.5px;color:#8294AC;line-height:1.7}
+  .divider-inner{margin-left:calc(50% - 430px);max-width:760px;padding:54px 64px}
+  .divider .big{font-family:'Inter Tight';font-size:13px;font-weight:700;letter-spacing:0.2em;color:var(--cyan);text-transform:uppercase}
+  .divider h1{font-size:40px;color:#fff;margin:14px 0 16px}
+  .divider .lede{font-size:15px;color:#AEBDD2;line-height:1.55;max-width:660px}
+  .srcs{column-count:2;column-gap:28px;font-size:10.5px;line-height:1.4;margin-top:8px}
+  .srcs .s{break-inside:avoid;margin-bottom:7px;color:var(--muted)}
+  .srcs .s b{color:var(--text);font-weight:700}
+  .note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.45}
+  .dense .slide-inner{padding-top:38px;padding-bottom:38px}
+  .dense h2{font-size:24px;margin-bottom:12px}
+  .dense li{font-size:12.5px;margin-bottom:7px}
+  .dense p,.dense td,.dense th{font-size:12px}
+  .legend{font-size:11px;color:var(--muted);margin-top:10px}
+  .barwrap{margin-top:6px}
+  .bar{height:30px;border-radius:3px;display:flex;align-items:center;padding-left:10px;color:#fff;font-size:12px;font-weight:600;font-family:'Inter Tight';margin-bottom:8px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div style="position:fixed;top:14px;right:18px;z-index:99999;display:flex;gap:9px;align-items:center;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:12.5px;line-height:1;background:rgba(255,255,255,0.94);border:1px solid #E8EAF0;border-radius:7px;padding:7px 11px;box-shadow:0 2px 8px rgba(6,13,26,0.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)"><a href="../" style="color:#5A6577;text-decoration:none;font-weight:500">↖ Overview</a><span style="width:1px;height:13px;background:#E8EAF0;display:inline-block"></span><a href="index.html" style="color:#015AE9;font-weight:700;text-decoration:none;padding:0 3px">EN</a><a href="zh.html" style="color:#5A6577;font-weight:500;text-decoration:none;padding:0 3px">中文</a></div>
+<div class="toc-trigger"></div>
+<nav class="toc-sidebar" id="tocSidebar"><div class="toc-list" id="tocList"></div></nav>
+<div class="deck" id="deck"></div>
+<div class="nav" id="nav"><button id="prev">↑</button><button id="next">↓</button></div>
+<div class="pageno" id="pageno"></div>
+
+<script>
+/* ---------- CITATIONS: single source of truth ---------- */
+const CITATIONS = [
+ /*1*/ {t:"36Kr — Neobio per-store economics (revenue/margin/build/footprint)", u:"https://36kr.com/p/1638543112369412", d:"2022", note:"weak: search-summary; page 403'd on fetch"},
+ /*2*/ {t:"ArchDaily — Neobio Family Park Shanghai (X+Living)", u:"https://www.archdaily.com/877575", d:"2017"},
+ /*3*/ {t:"Dahepiao — Neobio listing (format + F&B voucher mechanic)", u:"https://www.dahepiao.com", d:"accessed 2026"},
+ /*4*/ {t:"Tencent QQ News — premium kids playground category ('Disney in a mall')", u:"https://news.qq.com/rain/a/20220217A03BN100", d:"2022-02-17"},
+ /*5*/ {t:"Baidu Baike / Qichamao — Neobio company record (stores, ownership, funding)", u:"https://baike.baidu.com", d:"accessed 2026"},
+ /*6*/ {t:"ArchDaily — Neobio Hangzhou (8,000 m²)", u:"https://www.archdaily.com/900104", d:"2018"},
+ /*7*/ {t:"Qinzihui — Neobio ticket pricing", u:"https://www.qinzihui.cn/neobio.html", d:"2024"},
+ /*8*/ {t:"Designboom — Neobio / X+Living design feature", u:"https://www.designboom.com", d:"2018-08-09"},
+ /*9*/ {t:"Aliyun Startup — Neobio Series B (CMC Capital >¥100M)", u:"https://startup.aliyun.com/info/1021740", d:"2019"},
+ /*10*/ {t:"Tencent QQ News — Neobio Tencent strategic investment", u:"https://news.qq.com/rain/a/20201229A05X1700", d:"2020-12"},
+ /*11*/ {t:"LittleSteps Asia — Neobio & Meland Club walkthroughs", u:"https://www.littlestepsasia.com", d:"accessed 2026"},
+ /*12*/ {t:"Winshang — premium parent-child playground sector (Neobio/Meland/Babyking)", u:"https://www.winshang.com/news714312", d:"accessed 2026"},
+ /*13*/ {t:"LittleMonkey HK — Mr. Tree (大白鲸) restaurant+play hybrid", u:"https://www.littlemonkey.hk/facility/mr-tree", d:"accessed 2026"},
+ /*14*/ {t:"New York Family — The Wonder members-only family club (Tribeca)", u:"https://www.newyorkfamily.com", d:"2024"},
+ /*15*/ {t:"West Side Rag — Cocoon opens on the Upper West Side (14,000 sq ft)", u:"https://www.westsiderag.com/2025/01/10", d:"2025-01-10"},
+ /*16*/ {t:"Tribeca Citizen — Primary family club opens (5,300 sq ft, $680→$800/mo)", u:"https://tribecacitizen.com/2025/02/24", d:"2025-02-24"},
+ /*17*/ {t:"Tribeca Citizen — Complete Playground opens in FiDi (45,000 sq ft)", u:"https://tribecacitizen.com/2024/03/29", d:"2024-03-29"},
+ /*18*/ {t:"Union Square Play — Upper East Side location (245 E 84th)", u:"https://www.unionsquareplay.com", d:"accessed 2026"},
+ /*19*/ {t:"CBS News New York — UES pre-K seat shortage", u:"https://www.cbsnews.com/newyork", d:"accessed 2026"},
+ /*20*/ {t:"Tribeca Citizen — CitiBabes closure (landlord/co-op real-estate dispute)", u:"https://tribecacitizen.com/2018/04/23", d:"2018-04-23"},
+ /*21*/ {t:"ABC7 NY — Apple Seeds permanent closure (COVID)", u:"https://abc7ny.com/6137511", d:"2020"},
+ /*22*/ {t:"Crain's New York — Kidville acquires JW Tumbles, expands 7→43", u:"https://www.crainsnewyork.com/article/20090106", d:"2009"},
+ /*23*/ {t:"PR Newswire — Kidville IP assets marketed in Chapter 7 liquidation", u:"https://www.prnewswire.com/news-releases/intellectual-property-assets-of-kidville-301179115.html", d:"2020-11"},
+ /*24*/ {t:"NY State Comptroller (OSC) — NYC under-5 population −18.3%", u:"https://www.osc.ny.gov/files/reports/osdc/pdf/report-15-2024.pdf", d:"2023-12"},
+ /*25*/ {t:"Agglomerations (Substack, citing Census) — Manhattan under-5 −18.9%, decline decelerating", u:"https://agglomerations.substack.com", d:"2024"},
+ /*26*/ {t:"Patch — Upper East Side got younger; CD8 under-18 grew to 33,594 (2020 Census)", u:"https://patch.com/new-york/upper-east-side-nyc", d:"2021"},
+ /*27*/ {t:"Point2Homes — Upper East Side demographics (income)", u:"https://www.point2homes.com", d:"2024"},
+ /*28*/ {t:"Crain's New York / REBNY — Madison Ave ground-floor asking rent ~$878/sq ft", u:"https://www.crainsnewyork.com/real-estate", d:"2025"},
+ /*29*/ {t:"NYCCREA — NYC commercial real-estate corridor rent guide", u:"https://nyccrea.com", d:"2025"},
+ /*30*/ {t:"FamilyEntertainmentCenter.com / Dreamland Playground — FEC revenue-per-sq-ft benchmarks", u:"https://familyentertainmentcenter.com/amusement-articles/120-revenue-per-square-foot.html", d:"2025"},
+ /*31*/ {t:"All American Construction Group — NYC restaurant build-out $/sq ft", u:"https://allamericancg.com", d:"2025"},
+ /*32*/ {t:"Marwey — FEC / trampoline-park insurance cost (4–8% of investment)", u:"https://www.marweyarcade.com", d:"2025"},
+ /*33*/ {t:"Cushman & Wakefield — Manhattan retail Q2 2025 (UES/UWS availability <10%)", u:"https://www.cushmanwakefield.com", d:"2025"},
+ /*34*/ {t:"Mommy Poppins / Complete Playground — Manhattan birthday-party packages ($1,300+)", u:"https://mommypoppins.com", d:"2025"},
+ /*35*/ {t:"NY State Senate — General Obligations Law §5-326 (waivers void)", u:"https://www.nysenate.gov/legislation/laws/GOB/5-326", d:"accessed 2026"},
+ /*36*/ {t:"SportWaiver — NY GOL §5-326 unenforceability analysis", u:"https://www.sportwaiver.com", d:"accessed 2026"},
+ /*37*/ {t:"UpCodes — NYC commercial overlay amusement size caps (3,000 / 5,000 sq ft)", u:"https://up.codes/s/select-commercial-overlay", d:"accessed 2026"},
+ /*38*/ {t:"NYC Dept. of City Planning — Zoning Use Groups", u:"https://home.nyc.gov/site/planning/zoning/districts-tools/use-groups.page", d:"accessed 2026"},
+ /*39*/ {t:"NYC DOHMH — Health Code Article 47 (child care service definition)", u:"https://www.nyc.gov/assets/doh/downloads/pdf/dc/article-47-revisions.pdf", d:"accessed 2026"},
+ /*40*/ {t:"NYC Dept. of Buildings — Place of Assembly Certificate of Operation (≥75 occupants)", u:"https://www.nyc.gov/site/buildings/property-or-business-owner/place-of-assembly-certificate-of-operation.page", d:"accessed 2026"},
+ /*41*/ {t:"NYC Business — Food Service Establishment Permit + letter grading", u:"https://nyc-business.nyc.gov/nycbusiness/description/food-service-establishment-permit", d:"accessed 2026"},
+ /*42*/ {t:"US Access Board — ADA Chapter 10: Play Areas scoping", u:"https://www.access-board.gov/ada/guides/chapter-10-play-areas/", d:"accessed 2026"},
+ /*43*/ {t:"Crunchbase / PitchBook — Camp (camp.com) ~$120M raised", u:"https://www.crunchbase.com/organization/camp-nyc", d:"accessed 2026"},
+ /*44*/ {t:"Patch — Camp closes SoNo Collection store, exits Connecticut", u:"https://patch.com/connecticut/norwalk", d:"accessed 2026"},
+ /*45*/ {t:"StockTitan — Camp + Simon Property Group capital-light collaboration", u:"https://www.stocktitan.net/news/SPG", d:"accessed 2026"},
+ /*46*/ {t:"Unleashed Brands / CB Insights — 1,300+ units, $1.1B systemwide", u:"https://www.unleashedbrands.com/about-us/mission-vision", d:"2024"},
+ /*47*/ {t:"PR Newswire — Main Event to be acquired by Dave & Buster's for $835M", u:"https://www.prnewswire.com/news-releases/main-event-to-be-acquired-by-dave--busters-for-835-million-301518769.html", d:"2022-04"},
+ /*48*/ {t:"BusinessWire — Unleashed Brands partners with Seidler Equity (PE)", u:"https://www.businesswire.com/news/home/20230215005711", d:"2023-02-15"},
+ /*49*/ {t:"Nation's Restaurant News / SEC — CEC (Chuck E. Cheese) Chapter 11", u:"https://www.nrn.com", d:"2020"},
+ /*50*/ {t:"Sharpsheets / VettedBiz — Kidcreate Studio franchise economics (~$256k gross)", u:"https://sharpsheets.io/blog/kidcreate-studio-franchise-costs-fees-profits", d:"2025"},
+ /*51*/ {t:"PlaytimePlayground — indoor-play margins (10–20%), 24–30mo payback", u:"https://playtimeplayground.com/blog/are-indoor-play-areas-profitable-profit-margins-factors", d:"2026"},
+ /*52*/ {t:"Tinybeans — NYC members-only play-space pricing", u:"https://www.tinybeans.com/new-york/nyc-members-only-play-spaces", d:"accessed 2026"},
+ /*53*/ {t:"NYS Dept. of Labor — amusement-device permit ($1M min liability insurance)", u:"https://dol.ny.gov/amusement-device-permitting-new-york-state", d:"2025"},
+];
+function ci(){var a=[].slice.call(arguments);return '<sup class="cite">'+a.map(function(n){var c=CITATIONS[n-1];return '<a href="'+c.u+'" target="_blank" title="'+c.t.replace(/"/g,'&quot;')+'">['+n+']</a>';}).join('')+'</sup>';}
+
+/* ---------- SLIDES: single source of truth ---------- */
+const SLIDES = [
+/* ===== FRONT MATTER (dark) ===== */
+{kind:"cover"},
+
+{sec:"Front", title:"What a 'family center' is", dark:true, body:`
+<div class="kicker">Market Definition</div>
+<h2>A Chinese "family center" is a single premium box that fuses indoor play, a sit-down restaurant, a kids' library and birthday parties into one destination — "Disney in a shopping mall."</h2>
+<div class="cols">
+<div>
+<p>The category that Neobio (奈尔宝家庭中心) defines is <strong>not an indoor playground</strong>. It is a 50,000–60,000 sq ft, design-led, all-day destination for urban families with kids 0–14, anchored inside a premium shopping mall.${ci(3,4)}</p>
+<p style="margin-top:10px">The bet: capture a family for 3–5 hours — play, eat, read, celebrate — and monetize the whole visit, not a $20 admission. Chinese press literally frames it as "putting Disney into a mall" (把迪士尼装进商场).${ci(4)}</p>
+</div>
+<div>
+<ul>
+<li><strong>Play</strong> — climbing, ball pits, water play, role-play "vocations" (vet, car-wash, salon)${ci(2,11)}</li>
+<li><strong>F&B</strong> — a parent-child themed restaurant, stitched to admission via dining vouchers${ci(3)}</li>
+<li><strong>Library</strong> — a graded Chinese/English reading "forest"${ci(2)}</li>
+<li><strong>Parties / events</strong> — dedicated birthday rooms (the profit center)${ci(2)}</li>
+<li><strong>Design</strong> — X+Living's signature fairy-tale aesthetic as the brand moat${ci(2,8)}</li>
+</ul>
+</div>
+</div>
+<div class="callout">Why this matters for the thesis: the model's economics depend on <strong>capturing whole-family, whole-day spend across four revenue legs</strong> — and on <strong>cheap mall rent</strong>. Remove the cheap rent (as NYC does) and the model has to be rebuilt, not copied.</div>
+`},
+
+{sec:"Front", title:"The verdict, up front", dark:true, body:`
+<div class="kicker">Executive Verdict — read this slide if you read nothing else</div>
+<h2>A literal Neobio copy does not pencil on the Upper East Side. A smaller, membership-led reformatting could — but as a premium lifestyle business, not a venture-scale (fund-returning) bet.</h2>
+<div class="bb">
+<div class="bull">
+<h3>What's genuinely attractive</h3>
+<ul>
+<li><strong>The UES is the gap.</strong> A $400–$800/mo family-club wave already happened — but downtown/UWS, not the UES${ci(14,15,16)}</li>
+<li><strong>Willingness-to-pay is proven</strong> at exactly the premium price points the model needs${ci(14,15,16)}</li>
+<li><strong>Demand isn't what killed predecessors</strong> — real estate and COVID did${ci(20,21)}</li>
+<li><strong>Design is an ownable moat</strong> — X+Living-grade aesthetics are rare in US kids' venues${ci(2,8)}</li>
+</ul>
+</div>
+<div class="bear">
+<h3>Why it's hard / not venture-scale</h3>
+<ul>
+<li><strong>The arithmetic is hostile.</strong> Neobio runs ~$82 revenue/sq ft; UES rent alone is $150–$300/sq ft${ci(1,28)}</li>
+<li><strong>Category doesn't return funds.</strong> Camp.com raised ~$120M and is contracting${ci(43,44)}</li>
+<li><strong>NY voids liability waivers</strong> for paid play (GOL §5-326) — structural cost${ci(35)}</li>
+<li><strong>Zoning caps the format</strong> at 3,000–5,000 sq ft as-of-right in UES overlays${ci(37)}</li>
+</ul>
+</div>
+</div>
+<div class="callout"><strong>Recommendation:</strong> Pass as a venture bet. Viable as a premium operating business at ~8–15k sq ft (membership + parties + F&B), contingent on three gates: a deeply discounted lease, a workable zoning/use-group classification, and pricing NY's liability exposure. Detail in Section 07.</div>
+`},
+
+{sec:"Front", title:"Contents", dark:true, kind:"toc"},
+
+/* ===== SECTION 01 — THE REFERENCE MODEL ===== */
+{kind:"divider", sec:"01 · Reference Model", secNo:"01", secColor:"sec01", h:"The Reference Model", lede:"What Neobio actually is, how its unit economics work in China, who backs it, and why those economics are load-bearing for everything that follows."},
+
+{sec:"01 · Reference Model", secClass:"sec01", title:"Company snapshot", body:`
+<div class="kicker">Section 01 · Neobio (奈尔宝家庭中心)</div>
+<h2>Neobio is a Tencent- and CMC-backed premium family-center chain: 45 stores across 21 Chinese cities, each a ~59,000 sq ft design destination.</h2>
+<div class="stat-row">
+<div class="stat-box"><div class="stat">45</div><div class="lbl">flagship stores across 21 cities (latest figure; 16 in 2022)${ci(5)}</div></div>
+<div class="stat-box"><div class="stat">~59k</div><div class="lbl">sq ft typical store (~5,500 m²; range 4,000–8,000 m²)${ci(1,6)}</div></div>
+<div class="stat-box"><div class="stat">~$4.9M</div><div class="lbl">revenue per store/yr (¥30–40M), ~30% net margin${ci(1)}</div></div>
+</div>
+<div class="cols">
+<div><ul>
+<li><strong>Founded</strong> ~2015–2017; operating entity 上海奈尔宝娱乐有限公司 registered Dec 2015${ci(5,9)}</li>
+<li><strong>Founder / control</strong> — Chen Yandan (陈彦丹), ~54% stake${ci(5)}</li>
+<li><strong>Target</strong> — families with children 0–14; tier-1/2 urban middle-and-upper income${ci(3)}</li>
+</ul></div>
+<div><ul>
+<li><strong>Backers</strong> — CMC Capital (B, >¥100M, 2019); Tencent (strategic, Dec 2020); Tangzhu + Borun (angel/A)${ci(9,10,5)}</li>
+<li><strong>Build cost</strong> — ~¥30M (~$4.2M) per store${ci(1)}</li>
+<li><strong>Design</strong> — X+Living (唯想国际), director Li Xiang${ci(2)}</li>
+</ul></div>
+</div>
+<div class="note">⚠ The ¥30–40M revenue / 30% margin figures come from 36Kr/Sina <em>search summaries</em> (the source pages 403'd on direct fetch). Treat as directional; this is hole H2 and is load-bearing — see Holes.</div>
+`},
+
+{sec:"01 · Reference Model", secClass:"sec01", title:"What Neobio does", body:`
+<div class="kicker">Section 01 · The format, concretely</div>
+<h2>One ticket buys a whole-day, whole-family experience across four revenue legs — the opposite of a $20-admission bounce-house.</h2>
+<div class="cols3">
+<div class="card"><h3>① Play</h3><p class="muted">Climbing structures, ball pits, water play, sand, and a "Sims City" of role-play vocations — vet clinic, car wash, auto-mechanic, hair salon — where kids earn play-money.${ci(2,11)}</p></div>
+<div class="card"><h3>② Parent-child restaurant</h3><p class="muted">A full themed sit-down restaurant. Admission auto-issues a "spend ¥200, save ¥50" dining voucher, deliberately pulling play traffic into F&B spend.${ci(3)}</p></div>
+<div class="card"><h3>③ Reading "forest" library</h3><p class="muted">A graded Chinese/English children's library built into whimsical "wavy forest" bookshelf landscapes — the calm counterweight to the play floor.${ci(2)}</p></div>
+<div class="card"><h3>④ Birthday parties & events</h3><p class="muted">Dedicated, bookable party rooms with packaged event services — the high-margin profit center in virtually every FEC model worldwide.${ci(2)}</p></div>
+<div class="card"><h3>Design as product</h3><p class="muted">X+Living's pastel, fairy-tale aesthetic earned global architecture-press coverage (ArchDaily, Designboom). The look <em>is</em> the differentiation and the social-media engine.${ci(2,8)}</p></div>
+<div class="card"><h3>Retail (weakly confirmed)</h3><p class="muted">The "+retail" leg of the four-part thesis is the least-documented; F&B, parties, library and play are firmly sourced, a standalone retail revenue leg is not. Hole H-retail.${ci(3)}</p></div>
+</div>
+`},
+
+{sec:"01 · Reference Model", secClass:"sec01", title:"Pricing & the revenue mechanic", body:`
+<div class="kicker">Section 01 · How a visit is monetized</div>
+<h2>Admission is cheap by design (~$22 for an adult + child); the model makes its money by converting that footfall into F&B, parties and prepaid cards.</h2>
+<div class="cols">
+<div>
+<table>
+<tr><th>Item</th><th>Price (RMB)</th><th>~USD</th></tr>
+<tr><td>Single visit (1 adult + 1 child)</td><td>¥158</td><td>~$22</td></tr>
+<tr><td>12-visit package (per visit)</td><td>¥102.5</td><td>~$14</td></tr>
+<tr><td>"Crazy Monday" promo</td><td>¥79 +¥9.9 adult</td><td>~$12</td></tr>
+<tr><td>Dining voucher trigger</td><td>spend ¥200 → −¥50</td><td>—</td></tr>
+</table>
+<div class="note">Pricing per Qinzihui/fjscly listings, 2024.${ci(7)} A prepaid-card (储值卡) membership model also exists — and is the subject of most consumer complaints (refund refusals).${ci(5)}</div>
+</div>
+<div>
+<p><strong>The mechanic that matters:</strong> a $22 ticket is a loss-leader to get a family in the door. The dining voucher then nudges them into a sit-down meal; the party business books the high-margin weekend slots; the prepaid card front-loads cash.${ci(3)}</p>
+<p style="margin-top:10px"><strong>Per-capita spend (人均消费) is a hole</strong> — not disclosed in any source we could reach. That's the number you'd most want to size the real economics. Hole H2.</p>
+<div class="callout">Read-through to NYC: a $22 admission can't carry NYC rent. Any transplant must flip the mix so that <strong>membership + parties + F&B are the base</strong>, not the upsell.</div>
+</div>
+</div>
+`},
+
+{sec:"01 · Reference Model", secClass:"sec01", title:"Unit economics in China — the anchor number", body:`
+<div class="kicker">Section 01 · The single most important figure in this deck</div>
+<h2>Neobio grosses roughly $82 of revenue per square foot. Hold that number — the entire transplant question turns on it.</h2>
+<div class="stat-row">
+<div class="stat-box"><div class="stat">~$4.9M</div><div class="lbl">revenue per store (¥30–40M midpoint)${ci(1)}</div></div>
+<div class="stat-box"><div class="stat">59,000</div><div class="lbl">sq ft per store (~5,500 m²)${ci(1)}</div></div>
+<div class="stat-box"><div class="stat">~$82</div><div class="lbl">revenue per sq ft (derived)</div></div>
+</div>
+<div class="cols">
+<div><ul>
+<li><strong>$4.86M ÷ 59,000 sq ft ≈ $82/sq ft.</strong> That is a <em>low</em> revenue density — below even the US indoor-playground benchmark band ($100–$300/sq ft).</li>
+<li><strong>It works in China because rent is cheap.</strong> Mall landlords court family-center anchors with near-zero base or revenue-share rent — the family traffic feeds the whole mall.</li>
+<li><strong>~30% net margin on ~$4.2M build</strong> implies ~$1.4M net/store and a ~3-year cash payback — attractive <em>in that rent environment</em>.${ci(1)}</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0"><strong>The transplant problem in one line:</strong> $82/sq ft of revenue cannot coexist with $150–$300/sq ft of UES rent. The model isn't "expensive to copy" — at this density it is <strong>structurally underwater</strong> on the lease before a single employee is paid.</div>
+<p style="margin-top:12px" class="muted">This is why Section 02 reframes the question from "can we copy Neobio?" to "can we re-engineer the model to 3–5× this revenue density?"</p>
+</div>
+</div>
+`},
+
+{sec:"01 · Reference Model", secClass:"sec01", title:"The category around Neobio", body:`
+<div class="kicker">Section 01 · This is a category, not a one-off</div>
+<h2>Neobio leads a genuine premium-family-center category in China — alongside Meland, Mr. Tree and Babyking — which de-risks the concept and proves repeatability.</h2>
+<div class="cols3">
+<div class="card"><h3>Neobio (奈尔宝)</h3><p class="muted">~59k sq ft · play+F&B+library+parties · ~$22 admission · Tencent/CMC-backed · 45 stores/21 cities.${ci(5)}</p></div>
+<div class="card"><h3>Meland Club (美兰)</h3><p class="muted">~3,000 m²/venue · multi-city (Beijing, Shenzhen 6+, Chengdu) · ~¥680 (~$94) per group of 2 in Beijing · named as Neobio's direct premium rival.${ci(11,12)}</p></div>
+<div class="card"><h3>Mr. Tree (大白鲸)</h3><p class="muted">Taiwan-origin restaurant-plus-playroom hybrid; entered HK 2016; smaller-format; HKD 59–120 cleaning/min-spend model.${ci(13)}</p></div>
+</div>
+<p style="margin-top:14px">Trade press groups <strong>Neobio + Meland + Babyking (宝贝王)</strong> as the leaders accelerating store openings in a capital-intensive (~¥30M/store) race that it openly calls a "future Disney" bet with "debated ROI."${ci(4,12)}</p>
+<div class="note">Category read-through: the concept is repeatable and venture-backed <em>in China</em>. The open question this deck answers is whether the <em>economics</em> survive translation to US real estate — not whether the concept "works" as a consumer product. It clearly does, at home.</div>
+`},
+
+/* ===== SECTION 02 — THE TRANSPLANT ARITHMETIC ===== */
+{kind:"divider", sec:"02 · Transplant Math", secNo:"02", secColor:"sec02", h:"The Transplant Arithmetic", lede:"The core stress-test. Lay Neobio's China economics next to UES rent, build-out, labor and insurance. This is where a literal copy lives or dies — and it dies."},
+
+{sec:"02 · Transplant Math", secClass:"sec02", title:"The central question, framed", body:`
+<div class="kicker">Section 02 · Reframing the bet</div>
+<h2>The right question isn't "can we copy Neobio?" — it's "can the model be re-engineered to 3–5× its native revenue density to survive NYC real estate?"</h2>
+<div class="cols">
+<div><p>Neobio's $82/sq ft is a feature of <strong>cheap Chinese mall rent</strong>, not a law of the concept. Transplanting it means one of two things:</p>
+<ul style="margin-top:10px">
+<li><strong>Replicate the footprint (≈59k sq ft) → fail.</strong> You'd owe $9–18M/yr in UES rent against ~$4.9M of Neobio-density revenue.</li>
+<li><strong>Replicate the <em>concept</em> at a smaller, higher-yield footprint → maybe.</strong> 8–15k sq ft, membership-led, where revenue density is 3–5× higher.</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">The rest of this section walks each cost line — rent, build-out, insurance, labor — to show <strong>why the literal copy is underwater</strong>, and to set the target revenue density a reformatted version must hit (Section 07).</div>
+<p class="muted" style="margin-top:12px">Every number that follows is sourced to US FEC, NYC construction, and Manhattan retail benchmarks — not to Neobio, whose costs are in a different economy.</p>
+</div>
+</div>
+`},
+
+{sec:"02 · Transplant Math", secClass:"sec02", title:"The killer arithmetic, side by side", dense:true, body:`
+<div class="kicker">Section 02 · China economics vs. UES reality</div>
+<h2>On a like-for-like literal copy, the UES rent line alone can exceed Neobio's entire revenue. The model is underwater before labor.</h2>
+<table>
+<tr><th>Line</th><th>Neobio (China)</th><th>UES literal copy (~25k sq ft)</th><th>Source</th></tr>
+<tr><td><strong>Revenue density</strong></td><td>~$82/sq ft</td><td>US FEC benchmark $100–$300 typical ($450 top)</td><td>${ci(1,30)}</td></tr>
+<tr><td><strong>Implied gross</strong></td><td>~$4.9M @ 59k sq ft</td><td>$2.5M–$7.5M @ 25k sq ft</td><td>derived</td></tr>
+<tr><td><strong>Rent</strong></td><td>cheap / revenue-share</td><td><strong>$3.75M–$7.5M/yr</strong> ($150–$300/sq ft, discounted upper-floor)</td><td>${ci(28,29)}</td></tr>
+<tr><td><strong>Build-out capex</strong></td><td>~$4.2M (~$70/sq ft)</td><td><strong>$7.5M–$10M+</strong> ($300–$400/sq ft NYC)</td><td>${ci(31)}</td></tr>
+<tr><td><strong>Insurance</strong></td><td>n/a</td><td><strong>$400k–$800k/yr</strong> (4–8% of investment)</td><td>${ci(32)}</td></tr>
+<tr><td><strong>Liability waivers</strong></td><td>n/a</td><td><strong>Unenforceable in NY (§5-326)</strong></td><td>${ci(35)}</td></tr>
+</table>
+<div class="callout">Bottom line: a literal Neobio box grosses <strong>$82/sq ft</strong> in its home market while UES rent <em>alone</em> runs <strong>$150–$300/sq ft</strong>. Rent-to-revenue would be 33–67%+ vs. a healthy FEC target of ≤15–20%. <strong>The lease breaks the model on its own.</strong></div>
+`},
+
+{sec:"02 · Transplant Math", secClass:"sec02", title:"Revenue density, visualized", body:`
+<div class="kicker">Section 02 · Why the gap is the whole story</div>
+<h2>Neobio's revenue density sits below the US indoor-play benchmark — and far below what UES rent demands you generate.</h2>
+<div class="barwrap">
+<div class="bar" style="background:#9FB0C6;width:24%">Neobio actual ~$82/sq ft revenue</div>
+<div class="bar" style="background:var(--cyan);width:38%">US indoor-playground band $100–$300/sq ft${''}</div>
+<div class="bar" style="background:var(--blue);width:62%">US FEC top benchmark ~$450/sq ft</div>
+<div class="bar" style="background:var(--red);width:55%">UES rent burden alone $150–$300/sq ft (cost, not revenue)</div>
+</div>
+<p style="margin-top:14px" class="muted">Bars are illustrative scale, not to a single axis: the cyan/blue bars are <em>revenue</em> benchmarks${ci(30)}; the red bar is the <em>rent cost</em> you must cover before any other expense.${ci(28,29)}</p>
+<div class="callout">A viable UES venue must generate revenue well into the blue zone (~$300–$450/sq ft) <strong>and</strong> hold rent to the bottom of the red range. Neobio's native $82/sq ft model does neither — which is exactly why it must be reformatted, not copied.</div>
+`},
+
+{sec:"02 · Transplant Math", secClass:"sec02", title:"Rent reality on the UES", body:`
+<div class="kicker">Section 02 · The binding constraint</div>
+<h2>Prime UES avenue retail is ~$880/sq ft; even a deeply discounted upper-floor block runs $150–$300/sq ft into a market with sub-10% availability.</h2>
+<div class="cols">
+<div><ul>
+<li><strong>Madison Ave ground-floor:</strong> ~$878/sq ft/yr (Q2 2025), corridor range $400–$1,500.${ci(28,29)}</li>
+<li><strong>Manhattan all-corridor average:</strong> ~$697/sq ft (2025, +4% YoY) — even "average" is extreme for a high-square-footage tenant.${ci(29)}</li>
+<li><strong>The only viable play is upper-floor / off-avenue,</strong> at roughly a 50–67% discount to ground-floor — but that comp is from 2015 and unverified for 2026 (hole H1).</li>
+<li><strong>Tight market = no tenant leverage:</strong> UES/UWS availability under 10% (Q2 2025) means a rare 20–30k contiguous block has scarcity pricing power.${ci(33)}</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">At a generous blended $150–$300/sq ft on 25,000 sq ft, rent is <strong>$3.75M–$7.5M/yr</strong> — $300k–$625k/month before opex or debt service. That alone can equal or exceed the venue's plausible gross.</div>
+<p class="muted" style="margin-top:12px"><strong>This is hole H1 and it is decision-critical.</strong> The single highest-value diligence step before any capital is a hard 2026 UES upper-floor rent comp for a 15–25k sq ft block.</p>
+</div>
+</div>
+`},
+
+{sec:"02 · Transplant Math", secClass:"sec02", title:"Build-out, labor & insurance", dense:true, body:`
+<div class="kicker">Section 02 · The other cost lines</div>
+<h2>NYC is the most expensive build market in the US, NY's minimum wage is $17, and a litigious environment plus waiver-voiding law push insurance to a real line item.</h2>
+<div class="cols3">
+<div class="card"><h3>Build-out capex</h3><p class="muted">NYC restaurant build runs $300–$400/sq ft${ci(31)}; a themed play floor + commercial kitchen at 25k sq ft implies <strong>$7.5M–$10M+</strong>, likely understated vs. national FEC averages. Hole H5.</p></div>
+<div class="card"><h3>Labor</h3><p class="muted">NY min wage <strong>$17/hr</strong> (Jan 2026); skilled "playworker" roles post at <strong>$25–$32/hr</strong>. A premium venue runs a play crew + a restaurant brigade + management — a heavy two-headed payroll.</p></div>
+<div class="card"><h3>Insurance</h3><p class="muted">FEC/trampoline insurance benchmarks at <strong>4–8% of total investment</strong>${ci(32)} → on a ~$10M project, <strong>$400k–$800k/yr</strong>. Any trampoline/climbing element 2–3×'s the premium.</p></div>
+</div>
+<div class="callout">The labor question hides a regulatory cliff (Section 05): if a "drop-off" feature triggers Article 47 childcare licensing, mandated staff:child ratios convert labor from "entertainment" to "daycare" economics. Design the venue as <strong>parent-stays</strong> to avoid it.</div>
+<div class="note">Sources: NYC restaurant build${ci(31)}; insurance${ci(32)}; wage/ratio figures from NY DOL & OCFS guidance (carried from research; confirm specific ratios — hole).</div>
+`},
+
+{sec:"02 · Transplant Math", secClass:"sec02", title:"Why the literal copy is underwater", body:`
+<div class="kicker">Section 02 · Section conclusion</div>
+<h2>Stack the lines and a 25k sq ft literal copy needs ~$13–18M of revenue just to break even — roughly 2–4× what Neobio-density economics produce.</h2>
+<div class="cols">
+<div>
+<p class="muted" style="margin-bottom:8px"><strong>Illustrative annual cost stack, 25k sq ft literal copy:</strong></p>
+<table>
+<tr><th>Cost line</th><th>Low</th><th>High</th></tr>
+<tr><td>Rent</td><td>$3.75M</td><td>$7.5M</td></tr>
+<tr><td>Labor (play + F&B + mgmt)</td><td>$3.0M</td><td>$5.0M</td></tr>
+<tr><td>Insurance</td><td>$0.4M</td><td>$0.8M</td></tr>
+<tr><td>F&B COGS, utilities, marketing, G&A</td><td>$2.5M</td><td>$4.0M</td></tr>
+<tr><td>Debt service on $8–10M build</td><td>$1.0M</td><td>$1.5M</td></tr>
+<tr><td><strong>Approx. annual nut</strong></td><td><strong>~$10.6M</strong></td><td><strong>~$18.8M</strong></td></tr>
+</table>
+<div class="note">Illustrative, analyst-built from the sourced cost lines above — not a Neobio disclosure. Directional only.</div>
+</div>
+<div>
+<div class="callout" style="margin-top:0">To clear a ~$13M midpoint nut at 25k sq ft you'd need <strong>~$520/sq ft</strong> of revenue — above the <em>top</em> US FEC benchmark and ~6× Neobio's actual density. <strong>A literal copy is not financeable.</strong></div>
+<p style="margin-top:12px">This is the central finding. It does not kill the concept — it kills the <em>footprint and format</em>. Sections 03–06 test whether a smaller, membership-led reformatting can reach the required density. Section 07 lays it out.</p>
+</div>
+</div>
+`},
+
+/* ===== SECTION 03 — THE NYC / UES MARKET ===== */
+{kind:"divider", sec:"03 · NYC Market", secNo:"03", secColor:"sec03", h:"The NYC / UES Market", lede:"The encouraging half. Demand, willingness-to-pay, the competitive landscape, the specific UES white space, and the demographic crosswinds."},
+
+{sec:"03 · NYC Market", secClass:"sec03", title:"The demand picture", body:`
+<div class="kicker">Section 03 · A wave already happened</div>
+<h2>A premium family-membership-club format took off in NYC in 2024–25 at $400–$800/month — proving exactly the willingness-to-pay a premium concept needs.</h2>
+<div class="cols">
+<div><ul>
+<li><strong>The Wonder</strong> (Tribeca) — 8,000 sq ft, <strong>$450/mo flat per family</strong>, café + classrooms + adult co-working.${ci(14)}</li>
+<li><strong>Cocoon</strong> — expanded to a <strong>14,000 sq ft</strong> UWS location (bouldering, parkour, art, cooking), ~$380–600/mo.${ci(15)}</li>
+<li><strong>Primary</strong> (Tribeca) — 5,300 sq ft, founding memberships <strong>$680 → $800/mo</strong>.${ci(16)}</li>
+<li><strong>Complete Playground</strong> (FiDi) — 45,000 sq ft, "NYC's largest indoor playground," café + parties.${ci(17)}</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">The market has <strong>validated the model and the price point</strong> — recurring monthly memberships at luxury-gym pricing for families. The format is <em>expanding</em>, not contracting, even as the old class-chain format (Kidville) died.</div>
+<p class="muted" style="margin-top:12px">Crucial caveat: every marquee new club is <strong>downtown or UWS</strong>. The UES — the densest concentration of high-income young families — has no equivalent. That's the next slide.</p>
+</div>
+</div>
+`},
+
+{sec:"03 · NYC Market", secClass:"sec03", title:"Competitive landscape — who's actually on the UES", dense:true, body:`
+<div class="kicker">Section 03 · Mapping the field</div>
+<h2>The premium-club wave clustered downtown/UWS; UES options are older, smaller, and class-gated — no large-format combined play+dining+retail club exists there.</h2>
+<table>
+<tr><th>Operator</th><th>Location</th><th>Format / size</th><th>Pricing</th></tr>
+<tr><td><strong>The Wonder</strong></td><td>Tribeca</td><td>Membership club, 8,000 sq ft</td><td>$450/mo/family${ci(14)}</td></tr>
+<tr><td><strong>Cocoon</strong></td><td>UWS (+ Tribeca)</td><td>Membership club, 14,000 sq ft</td><td>~$380–600/mo${ci(15)}</td></tr>
+<tr><td><strong>Primary</strong></td><td>Tribeca</td><td>Membership club, 5,300 sq ft</td><td>$680–800/mo${ci(16)}</td></tr>
+<tr><td><strong>Complete Playground</strong></td><td>FiDi</td><td>Playground+café, 45,000 sq ft</td><td>membership + open play${ci(17)}</td></tr>
+<tr><td><strong>NY Kids Club</strong></td><td>UES + others</td><td>Classes; open play gated to enrollees</td><td>10 passes/$225${''}</td></tr>
+<tr><td><strong>Union Square Play</strong></td><td>UES (245 E 84th)</td><td>Class/open-play hybrid, under-5</td><td>~$45/class${ci(18)}</td></tr>
+</table>
+<div class="callout">Read-through: <strong>the UES is served only by older, class-gated, sub-scale options.</strong> No one runs the full Neobio-style "play + dining + parties + design" destination there. The format that's winning downtown is structurally absent from the wealthiest kid-dense neighborhood in the city.</div>
+<div class="note">Brief names that did not confirm as current UES operators (The Picklebrook, Big & Tiny NYC, The Play Place) are treated as holes — see Holes.</div>
+`},
+
+{sec:"03 · NYC Market", secClass:"sec03", title:"Competitive forces", body:`
+<div class="kicker">Section 03 · What actually governs winning here</div>
+<h2>Competition is won on lease control and rainy-day-proof revenue mix, not on demand — which is why a well-capitalized, well-sited entrant can take the UES.</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Low product-differentiation moat, high real-estate moat.</strong> Anyone can run soft-play; almost no one can secure a 10–15k UES block at workable rent. Site control <em>is</em> the defensibility.</li>
+<li><strong>Incumbents are sub-scale and class-led</strong> — beatable on experience, design and breadth by a destination format, if the rent works.</li>
+<li><strong>Switching costs are membership-driven:</strong> once a family integrates a club into its weekly routine, retention is sticky — first-mover on the UES matters.</li>
+<li><strong>The binding competitive risk is exogenous</strong> (lease loss, a closure shock), not a rival — see the Graveyard.</li>
+</ul>
+</div>
+<div>
+<div class="pull">"Camp + Simon announce collaboration to expand the play-and-shop model" — i.e., even the best-funded operator now leans on a landlord partner rather than self-funded boxes.<cite>StockTitan, 2026${ci(45)}</cite></div>
+<div class="pull">CitiBabes — "the innocent party caught in the middle" of a landlord/co-op dispute — closed after 13 years despite demand.<cite>Tribeca Citizen, 2018${ci(20)}</cite></div>
+<p class="muted">Both public signals point the same way: <strong>real estate is the battleground</strong>, so a partner/anchor lease structure is a competitive weapon, not just a cost line.</p>
+</div>
+</div>
+`},
+
+{sec:"03 · NYC Market", secClass:"sec03", title:"The white space", body:`
+<div class="kicker">Section 03 · Where the opening is</div>
+<h2>The UES has proven willingness-to-pay, documented under-supply, and no combined play+dining+design club — the clearest white space for a reformatted Neobio.</h2>
+<div class="cols3">
+<div class="card"><h3>Proven WTP</h3><p class="muted">Families already pay $380–$800/mo downtown for membership clubs and $45/class for enrichment — the price tolerance is established.${ci(14,15,16)}</p></div>
+<div class="card"><h3>Documented under-supply</h3><p class="muted">Class/program waitlists; a neighborhood pre-K shortage (900+ applied, ~⅓ placed outside the area); scattered rainy-day options.${ci(19)}</p></div>
+<div class="card"><h3>No combined destination</h3><p class="muted">The "café + play + dining (+ wine)" format is proven in Brooklyn and downtown but absent on the UES — the exact gap a family center fills.${ci(17)}</p></div>
+</div>
+<div class="callout">White-space thesis: <strong>the demand is robust, validated, and geographically stranded.</strong> The UES has the customers and the price tolerance; what it lacks is supply of the destination format. The constraint to solving that is real estate and regulation — not demand.</div>
+`},
+
+{sec:"03 · NYC Market", secClass:"sec03", title:"Demographics — two opposing forces", body:`
+<div class="kicker">Section 03 · The crosswind you must underwrite</div>
+<h2>Manhattan posted the worst under-5 decline of any large US county — but the UES specifically bucked the trend and has the city's richest concentration of young families.</h2>
+<div class="bb">
+<div class="bear">
+<h3>Bear — a shrinking toddler base</h3>
+<ul>
+<li><strong>Manhattan under-5: −18.9% since April 2020</strong> — the steepest of 83 large US counties.${ci(25)}</li>
+<li><strong>NYC overall: −18.3% (~100,000 children)</strong> April 2020 → July 2023.${ci(24)}</li>
+<li>You'd open a kids' venue into a structurally contracting total market.</li>
+</ul>
+</div>
+<div class="bull">
+<h3>Bull — the UES is the exception</h3>
+<ul>
+<li><strong>UES (CD8) under-18 grew to 33,594</strong> (2010–2020), bucking the citywide decline.${ci(26)}</li>
+<li><strong>UES income:</strong> avg ~$262k, median ~$156k (2024) — top WTP density in the city.${ci(27)}</li>
+<li>The decline has <strong>decelerated to ~−0.5% in 2024</strong> — near-stabilized.${ci(25)}</li>
+</ul>
+</div>
+</div>
+<div class="callout">Underwriting stance: don't pretend the toddler decline isn't real, but the bet is <strong>UES affluence + density offsetting a decelerating macro decline.</strong> Note the UES growth figure is under-<em>18</em> (2010–2020) and does not by itself confirm the under-6 cohort grew post-2020 — size this carefully (hole H7).</div>
+`},
+
+/* ===== SECTION 04 — THE GRAVEYARD ===== */
+{kind:"divider", sec:"04 · The Graveyard", secNo:"04", secColor:"sec04", h:"The Graveyard", lede:"Premium NYC kids concepts have died before. What actually killed them is more specific — and more instructive — than 'bad unit economics.'"},
+
+{sec:"04 · The Graveyard", secClass:"sec04", title:"The graveyard, and what it teaches", body:`
+<div class="kicker">Section 04 · Learning from the dead</div>
+<h2>The three best-documented failures died of real estate, a pandemic, and over-expansion — not of weak demand. That reframes the risk you actually have to manage.</h2>
+<div class="cols3">
+<div class="card"><h3>CitiBabes (2018)</h3><p class="muted">SoHo membership club (play + gym + café + parties), 13 years old. Killed by a <strong>landlord/co-op real-estate dispute</strong> that left it homeless — founder called it "the innocent party caught in the middle."${ci(20)}</p></div>
+<div class="card"><h3>Apple Seeds (2020)</h3><p class="muted">Flatiron indoor play space, ~13 years old. <strong>Permanently closed in the COVID shutdown</strong> — an indoor-play format with no rainy-day-proof revenue; furloughed ~60 staff, pivoted its music classes online.${ci(21)}</p></div>
+<div class="card"><h3>Kidville (2020)</h3><p class="muted">Under-5 classes/play; scaled 7→43 units via franchising, signed a 100-unit India deal, ended in <strong>Chapter 7 liquidation</strong> — an over-expansion arc (primary root cause unconfirmed).${ci(22,23)}</p></div>
+</div>
+<div class="callout">The lesson is not "demand is weak." It's that the binding risks are <strong>(1) lease fragility/control and (2) revenue concentration</strong>. Two of three deaths were exogenous shocks against thin-margin, single-revenue formats. That raises the premium on lease structure and a diversified, closure-proof revenue mix — exactly what a four-leg family center, done right, provides.</div>
+`},
+
+/* ===== SECTION 05 — REGULATORY ===== */
+{kind:"divider", sec:"05 · Regulatory", secNo:"05", secColor:"sec05", h:"Regulatory Landmines", lede:"Three NYC-specific items materially change the risk and cost structure versus building this anywhere else: the waiver-voiding statute, a zoning size cap, and the childcare-licensing line."},
+
+{sec:"05 · Regulatory", secClass:"sec05", title:"GOL §5-326 — liability waivers are void", dark:true, body:`
+<div class="tag risk">High-priority structural risk</div>
+<h2>New York law voids liability waivers for paid places of amusement or recreation. You cannot contract your way out of negligence liability for the core paid-play business.</h2>
+<div class="cols">
+<div><ul>
+<li><strong>GOL §5-326</strong> voids, as against public policy, any liability waiver between the operator of a paid "pool, gymnasium, place of public amusement or recreation… or similar establishment" and a user.${ci(35)}</li>
+<li>A <strong>paid-admission children's playground sits squarely inside</strong> the statute — the same category courts apply to trampoline parks.${ci(36)}</li>
+<li>A <strong>parent-signed waiver does not cure it</strong>, and a minor cannot waive their own rights.${ci(36)}</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">Implication: the standard industry pre-injury waiver — the bedrock risk tool everywhere else — is <strong>unenforceable for the paid-play core in NY</strong>. Risk must be carried by <strong>insurance + operational safety + design</strong>, not paper. This permanently elevates insurance cost vs. a waiver-friendly state and should be priced into every operating model.</div>
+</div>
+</div>
+<div class="note">This is the single most important regulatory finding. It cannot be drafted around; it is a fixed feature of operating in New York.</div>
+`},
+
+{sec:"05 · Regulatory", secClass:"sec05", title:"Zoning may cap the format before rent bites", body:`
+<div class="kicker">Section 05 · A gating land-use item</div>
+<h2>Indoor amusement use is size-capped at 3,000–5,000 sq ft as-of-right in the exact UES overlay zoning you'd target — a 15–25k venue needs a denser lot, a special permit, or a different use classification.</h2>
+<div class="cols">
+<div><ul>
+<li><strong>Commercial overlays cap amusement/recreation use:</strong> ~3,000 sq ft (C1-1–4) / 5,000 sq ft (C1-5, C2) as-of-right.${ci(37)}</li>
+<li><strong>Use Group 12</strong> (large entertainment) is <em>not</em> permitted as-of-right in C1/C2 — only C4/C6/C7/C8/M districts.${ci(38)}</li>
+<li><strong>So a large family center needs one of:</strong> a denser-zoned lot (C4/C5/C6, which barely exists on residential UES side streets), a City Planning special permit (time + cost), or a use classification as <em>eating/retail with accessory play</em>.</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">The downtown clubs (Wonder 8k, Cocoon 14k, Complete Playground 45k) all <em>exceed</em> the amusement cap — so they sit in denser Tribeca/FiDi zoning or under a different use class. <strong>On the UES, this is a real site-selection + land-use-counsel gate, not a detail.</strong></div>
+<p class="muted" style="margin-top:12px">Hole H3: the actual Use-Group classification is fact-specific to the build-out and the lot. Resolve with NYC ZoLa + land-use counsel <em>before</em> signing a lease.</p>
+</div>
+</div>
+`},
+
+{sec:"05 · Regulatory", secClass:"sec05", title:"The childcare line & the permit stack", dense:true, body:`
+<div class="kicker">Section 05 · Stay on the right side of two lines</div>
+<h2>Keep the model "parent-stays" to avoid daycare licensing — then clear a routine but real permit stack.</h2>
+<div class="cols">
+<div>
+<h3 style="font-family:'Inter Tight';font-size:14px;margin-bottom:8px">The childcare cliff</h3>
+<ul>
+<li><strong>Article 47</strong> licensing triggers for <strong>3+ children under 6, ≥5 hrs/week, &gt;30 days/yr</strong> in the operator's custody.${ci(39)}</li>
+<li>A <strong>parent-supervised</strong> space (parent stays) is <em>not</em> "child care" — no Article 47.${ci(39)}</li>
+<li>Any monetized <strong>drop-off</strong> feature risks pulling you into ratios + fingerprint/background clearance + daycare facility standards — i.e., daycare labor economics.</li>
+</ul>
+</div>
+<div>
+<h3 style="font-family:'Inter Tight';font-size:14px;margin-bottom:8px">The routine stack</h3>
+<ul>
+<li><strong>DOB + FDNY Place of Assembly</strong> — required at ≥75 occupants (a play+restaurant venue qualifies).${ci(40)}</li>
+<li><strong>DOHMH food-service permit</strong> + letter-grade inspections; commercial kitchen meets Health Code independent of the play area.${ci(41)}</li>
+<li><strong>ADA Title III</strong> — accessible route to and clear floor space at play components (not the whole play surface).${ci(42)}</li>
+<li><strong>NYS amusement-device permit</strong> + $1M min liability if any inflatable/mechanical ride is installed.${ci(53)}</li>
+</ul>
+</div>
+</div>
+<div class="callout">Net regulatory posture: <strong>workable, but design-it-in.</strong> Parent-stays model avoids the daycare cliff; the permit stack is standard NYC operating friction. The two items that genuinely shape the deal are §5-326 (cost) and zoning (gating).</div>
+`},
+
+/* ===== SECTION 06 — VENTURE SCALE ===== */
+{kind:"divider", sec:"06 · Venture Scale", secNo:"06", secColor:"sec06", h:"Is This Venture-Scale?", lede:"The decisive question for an Altis lens. The evidence says this category does not produce power-law outcomes — and shows you exactly why."},
+
+{sec:"06 · Venture Scale", secClass:"sec06", title:"Camp.com — the natural experiment", body:`
+<div class="kicker">Section 06 · The clearest evidence we have</div>
+<h2>~$120M of venture capital went into the premium family-experience model — and produced contraction, then a pivot to landlord-subsidized expansion.</h2>
+<div class="cols">
+<div><ul>
+<li><strong>Camp (camp.com)</strong> raised ~$119–120M from real VCs (RRE, Imaginary Ventures, Bullpen, et al.).${ci(43)}</li>
+<li>It is <strong>closing stores</strong> — exited Connecticut entirely (SoNo Collection).${ci(44)}</li>
+<li>Its survival strategy shifted to a <strong>capital-light Simon Property Group mall partnership</strong> — relying on a landlord rather than self-funded boxes.${ci(45)}</li>
+<li>Camp is best understood as experiential-retail/IP (toys + immersive theater), not a pure playground — and even <em>that</em> well-funded version struggled.</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">Camp is the cleanest test of "can VC money build a premium family-experience chain?" The answer so far: <strong>$120M produced contraction, not compounding.</strong> The model resists the capital-efficiency and winner-take-most dynamics venture returns require.</div>
+</div>
+</div>
+`},
+
+{sec:"06 · Venture Scale", secClass:"sec06", title:"The scaled wins aren't venture outcomes", dense:true, body:`
+<div class="kicker">Section 06 · Where value actually accrues</div>
+<h2>The scaled successes are franchisor roll-ups and decades-long capex-heavy FEC chains exiting to strategics at single-digit multiples — not power-law venture returns on a premium box.</h2>
+<table>
+<tr><th>Case</th><th>What happened</th><th>What it tells you</th></tr>
+<tr><td><strong>Unleashed Brands</strong></td><td>Urban Air + Snapology + The Little Gym et al.; 1,300+ units, $1.1B systemwide; bought by PE firm Seidler (2023).${ci(46,48)}</td><td>Value accrues to the <strong>franchisor</strong> monetizing franchisees' capital — not the box operator.</td></tr>
+<tr><td><strong>Main Event → Dave & Buster's</strong></td><td>~50-unit chain acquired for <strong>$835M EV</strong> (2022).${ci(47)}</td><td>The realistic "win" is a <strong>strategic roll-up at a single-digit revenue multiple</strong>, after a decade+ of capex.</td></tr>
+<tr><td><strong>CEC / Chuck E. Cheese</strong></td><td><strong>Chapter 11</strong> in the 2020 COVID venue shutdown.${ci(49)}</td><td>The canonical caution on <strong>lease-and-capex-heavy</strong> FEC economics under a demand shock.</td></tr>
+<tr><td><strong>Kidcreate (franchise)</strong></td><td>~$256k avg unit gross; ~$36–46k unit earnings.${ci(50)}</td><td>Per-unit economics are a <strong>small business</strong>, ~10–20% margins, 24–30mo payback.${ci(51)}</td></tr>
+</table>
+<div class="callout">Pattern: the model scales only by (a) becoming an <strong>asset-light franchisor</strong> that offloads capex, or (b) building a <strong>multi-decade capex-heavy chain</strong> that exits to a strategic. A single premium UES box, however good, is a small-multiple operating/real-estate business — not a fund-returner.</div>
+`},
+
+{sec:"06 · Venture Scale", secClass:"sec06", title:"Does membership change the math?", body:`
+<div class="kicker">Section 06 · The recurring-revenue question</div>
+<h2>Membership improves cash-flow quality and makes a better single unit — but against a capacity-capped member base, it does not manufacture power-law scale.</h2>
+<div class="cols">
+<div><ul>
+<li><strong>Recurring $400–$800/mo per family</strong> smooths the weekend-peaky, weather-exposed admission problem — a real improvement.${ci(52)}</li>
+<li>It makes each unit <strong>more financeable and a better franchise unit</strong> — recurring revenue underwrites the lease.</li>
+<li><strong>But</strong> physical capacity caps the member base per location; you can't add members like SaaS seats.</li>
+<li><strong>Retention/churn/LTV is a complete hole</strong> — no operator data located. The whole recurring thesis rests on retention nobody has shown us. Hole H6.</li>
+</ul></div>
+<div>
+<div class="callout" style="margin-top:0">Verdict: membership is the <strong>right design choice</strong> and is what makes a reformatted UES venue viable as an operating business — but it changes the <em>quality</em> of the cash flow, not the <em>ceiling</em>. It does not convert a single premium box into a venture-scale outcome.</div>
+</div>
+</div>
+`},
+
+/* ===== SECTION 07 — SYNTHESIS / RECOMMENDATION ===== */
+{kind:"divider", sec:"07 · Synthesis", secNo:"07", secColor:"sec07", h:"Synthesis & Recommendation", lede:"Bull, bear, what-would-have-to-be-true, an illustrative reformatted model, the recommendation, forward triggers, and the load-bearing holes."},
+
+{sec:"07 · Synthesis", secClass:"sec07", title:"Bull vs. bear, on one page", body:`
+<div class="kicker">Section 07 · The debate, committed</div>
+<h2>Is a reformatted, membership-led UES family center a fundable operating business — or a beautiful trap?</h2>
+<div class="bb">
+<div class="bull">
+<h3>Bull</h3>
+<ul>
+<li>The UES is a <strong>validated, stranded market</strong>: proven $400–$800/mo WTP, no combined-format competitor.${ci(14,16)}</li>
+<li><strong>Demand didn't kill predecessors</strong> — real estate and COVID did; a diversified four-leg revenue mix is the antidote.${ci(20,21)}</li>
+<li><strong>Design is an ownable moat</strong> and a social engine that lowers CAC.${ci(2,8)}</li>
+<li><strong>Membership + parties</strong> can plausibly reach the $300–$450/sq ft density a smaller footprint needs.</li>
+</ul>
+</div>
+<div class="bear">
+<h3>Bear</h3>
+<ul>
+<li><strong>The arithmetic only works at deep rent discounts</strong> that may not exist in a sub-10%-availability market.${ci(33)}</li>
+<li><strong>The category doesn't return funds</strong> — Camp's $120M cautionary tale.${ci(43,44)}</li>
+<li><strong>NY structurally raises liability cost</strong> (§5-326) and may gate the format on zoning.${ci(35,37)}</li>
+<li><strong>The toddler base is shrinking</strong> macro-wide; UES affluence has to carry the bet.${ci(25)}</li>
+</ul>
+</div>
+</div>
+<div class="callout">The honest read: <strong>bull on demand, bear on returns-profile and real estate.</strong> This can be a very good operating business and a poor venture investment at the same time — and for an Altis fund lens, that distinction is the whole decision.</div>
+`},
+
+{sec:"07 · Synthesis", secClass:"sec07", title:"What would have to be true", dense:true, body:`
+<div class="kicker">Section 07 · The pre-conditions, explicit</div>
+<h2>For even the reformatted version to work, all six of these must hold — and the first one is dispositive.</h2>
+<table>
+<tr><th>#</th><th>Must be true</th><th>Why it's load-bearing</th></tr>
+<tr><td>1</td><td><strong>Lease at a deep discount</strong> — upper-floor/anchor rent well below $150–$300/sq ft, ideally with landlord TI or quasi-revenue-share</td><td>Without it, nothing else matters — rent is the killer line</td></tr>
+<tr><td>2</td><td><strong>Revenue density re-engineered to ~$300–$450/sq ft</strong> via membership + parties + F&B</td><td>3–5× Neobio's native density is the survival threshold</td></tr>
+<tr><td>3</td><td><strong>Zoning/use-group clears on the specific lot</strong> (denser district or eating/retail+accessory-play classification)</td><td>The 3–5k amusement cap can make the format illegal as-of-right</td></tr>
+<tr><td>4</td><td><strong>"Parent-stays" model holds</strong> — no drop-off trigger</td><td>Avoids Article 47 daycare labor economics</td></tr>
+<tr><td>5</td><td><strong>NY liability priced in</strong> — insurance + safety design absorb the §5-326 gap</td><td>Structural NY cost that can't be waived away</td></tr>
+<tr><td>6</td><td><strong>Membership retention proven strong</strong> and UES affluence offsets the toddler decline</td><td>The recurring-revenue base load depends on it (currently a hole)</td></tr>
+</table>
+<div class="callout">Diligence sequencing: <strong>resolve #1 and #3 before spending real money.</strong> A signed LOI on a discounted, correctly-zoned space converts this from a thesis into a deal; failing to find one is itself the answer.</div>
+`},
+
+{sec:"07 · Synthesis", secClass:"sec07", title:"An illustrative reformatted model", dense:true, body:`
+<div class="kicker">Section 07 · Does the smaller format pencil? — back-of-envelope</div>
+<h2>A ~12,000 sq ft membership-led club can plausibly clear its nut — if rent holds near $150/sq ft. The margin of safety is thin and rent-sensitive.</h2>
+<div class="cols">
+<div>
+<p class="muted" style="margin-bottom:6px"><strong>Illustrative revenue (12,000 sq ft):</strong></p>
+<table>
+<tr><th>Stream</th><th>Assumption</th><th>Annual</th></tr>
+<tr><td>Membership</td><td>500 families × $600/mo</td><td>$3.6M</td></tr>
+<tr><td>Birthday parties</td><td>8/wk × $1,500 × 50wk</td><td>$0.6M</td></tr>
+<tr><td>F&B</td><td>café/restaurant net</td><td>$1.2M</td></tr>
+<tr><td>Drop-in / events / retail</td><td>—</td><td>$0.6M</td></tr>
+<tr><td><strong>Revenue</strong></td><td><strong>~$500/sq ft</strong></td><td><strong>~$6.0M</strong></td></tr>
+</table>
+</div>
+<div>
+<p class="muted" style="margin-bottom:6px"><strong>Illustrative costs:</strong></p>
+<table>
+<tr><th>Line</th><th>Assumption</th><th>Annual</th></tr>
+<tr><td>Rent</td><td>$150/sq ft</td><td>$1.8M</td></tr>
+<tr><td>Labor</td><td>play + F&B + mgmt</td><td>$2.2M</td></tr>
+<tr><td>F&B COGS + opex + G&A</td><td>—</td><td>$1.0M</td></tr>
+<tr><td>Insurance</td><td>§5-326 loaded</td><td>$0.3M</td></tr>
+<tr><td>Debt service</td><td>on ~$4–5M build</td><td>$0.5M</td></tr>
+<tr><td><strong>Costs</strong></td><td>—</td><td><strong>~$5.8M</strong></td></tr>
+</table>
+</div>
+</div>
+<div class="callout"><strong>~$0.2M illustrative operating margin — razor-thin and entirely rent-driven.</strong> At $250/sq ft rent ($3.0M), it's ~$1.2M underwater. The model lives and dies on lease terms and on hitting 500 paying members. This is a worked illustration to pressure-test feasibility, <em>not</em> a forecast.</div>
+`},
+
+{sec:"07 · Synthesis", secClass:"sec07", title:"Recommendation", dark:true, body:`
+<div class="kicker">Section 07 · The call</div>
+<h2>Pass as a venture (fund-returning) bet. Pursue only as a premium operating business at ~8–15k sq ft — and only after the lease and zoning gates clear.</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Don't build the 59k sq ft box.</strong> Build an <strong>8–15k sq ft membership-led club</strong>: recurring membership ($500–$800/mo) as base load, a birthday-party engine as profit center, integrated F&B as the closure-proof leg, Neobio-grade design as the moat.</li>
+<li><strong>Frame honestly to partners:</strong> a premium operating/lifestyle business with an optional small franchise/roll-up path later — <em>not</em> a power-law venture.</li>
+<li><strong>If the mandate is venture returns: pass.</strong> If there's appetite for a flagship operating business or a real-estate-adjacent play, proceed to the gates.</li>
+</ul>
+</div>
+<div>
+<div class="callout" style="margin-top:0">Two diligence steps before any capital: <strong>(H1)</strong> a hard 2026 UES upper-floor rent comp for a 10–15k block, and <strong>(H2)</strong> Neobio's actual financials. Both currently rest on weak sources, and the entire arithmetic pivots on them. A signed LOI on a discounted, correctly-zoned space is the real go/no-go.</div>
+</div>
+</div>
+`},
+
+{sec:"07 · Synthesis", secClass:"sec07", title:"What to watch", body:`
+<div class="kicker">Section 07 · Forward triggers</div>
+<h2>Five signals that would move this from "interesting" to "actionable" — or kill it.</h2>
+<ul>
+<li><strong>A discounted, correctly-zoned UES space comes available</strong> — a 10–15k upper-floor block at ≤$150/sq ft with landlord TI. This is the make-or-break trigger.</li>
+<li><strong>The downtown clubs publish (or leak) retention/unit data</strong> — strong membership retention validates the recurring base; weak retention kills it.</li>
+<li><strong>Manhattan under-5 turns positive</strong> (it's decelerating toward zero) — would remove the demographic overhang.${ci(25)}</li>
+<li><strong>A UES competitor moves first</strong> — Union Square Play, Cocoon, or a new entrant scaling on the UES would compress the white space.</li>
+<li><strong>Neobio or Meland signals US/international expansion</strong> — would change the build-vs-partner calculus entirely (out of current scope, but worth a standing alert).</li>
+</ul>
+`},
+
+{sec:"07 · Synthesis", secClass:"sec07", title:"Load-bearing holes", dense:true, body:`
+<div class="tag hole">First-class outputs — resolve before capital</div>
+<h2>Seven holes carry this analysis. The first two are the ones the entire arithmetic pivots on.</h2>
+<table>
+<tr><th>#</th><th>Hole</th><th>Resolve from</th><th>Conf.</th></tr>
+<tr><td>H1</td><td><strong>UES upper-floor rent for a 10–25k block (2026)</strong> — anchored only to a 2015 discount heuristic</td><td>CBRE/JLL/REBNY UES submarket tables; live CoStar listing</td><td>low</td></tr>
+<tr><td>H2</td><td><strong>Neobio's actual per-store revenue/margin</strong> — from 36Kr/Sina search summaries (pages 403'd)</td><td>Dianping per-cap fields; a China leisure/F&B expert call</td><td>low–med</td></tr>
+<tr><td>H3</td><td><strong>Use-Group classification on a specific UES lot</strong></td><td>NYC ZoLa + land-use counsel opinion on the address</td><td>low–med</td></tr>
+<tr><td>H4</td><td><strong>NYC GL + child-injury insurance quote</strong> (given §5-326)</td><td>Specialty leisure-insurance broker</td><td>low</td></tr>
+<tr><td>H5</td><td><strong>NYC themed-FEC build-out $/sq ft</strong> (vs. generic restaurant)</td><td>NYC GC FEC case study / vendor quote</td><td>low</td></tr>
+<tr><td>H6</td><td><strong>Membership retention / churn / LTV</strong> for the family-club model</td><td>Operator interviews (Wonder/Cocoon/Primary alumni)</td><td>none yet</td></tr>
+<tr><td>H7</td><td><strong>UES households with children under 6 (count)</strong></td><td>Census ACS B09001 for UES ZCTAs / CD8</td><td>low</td></tr>
+</table>
+<div class="callout">Holes are deliverables, not gaps to paper over. Declaring them — with how to resolve each — is more useful than a confident number we can't stand behind. <strong>H1 and H2 are the gating diligence before any spend.</strong></div>
+`},
+
+/* ===== BACK MATTER ===== */
+{sec:"Back", title:"Sources", kind:"sources1"},
+{sec:"Back", title:"Sources (cont.)", kind:"sources2"},
+
+{sec:"Back", title:"Methodology & limits", body:`
+<div class="kicker">How this was built — and what to distrust</div>
+<h2>Five parallel web-research sweeps, claims sourced and dated, holes flagged rather than filled. Two inputs are weak and load-bearing — treat them accordingly.</h2>
+<div class="cols">
+<div><ul>
+<li><strong>Method:</strong> five fan-out research angles (reference model, NYC market + graveyard, unit economics, regulatory, venture comps), each returning dated, sourced claims with explicit holes; synthesized adversarially with the rent-vs-revenue math as the central test.</li>
+<li><strong>All sources are public</strong> — no proprietary expert calls. Nothing here requires anonymization; every citation links to a public source.</li>
+<li><strong>FX:</strong> RMB→USD ≈ 7.2 (June 2026).</li>
+</ul></div>
+<div><ul>
+<li><strong>Well-sourced:</strong> Camp funding, CEC bankruptcy, Main Event/D&B, Unleashed/Seidler, GOL §5-326, NYC zoning/permitting, Manhattan census figures (SEC, PR newswires, NYC.gov, OSC, Census).</li>
+<li><strong>Weak & load-bearing:</strong> ⚠ Neobio's China financials (Chinese-language pages that 403'd, carried from search summaries — H2) and UES upper-floor rent (a dated discount heuristic — H1).</li>
+<li><strong>Some URLs are as-collected by research agents</strong> and a few are paywalled/403; verify before external citation.</li>
+</ul></div>
+</div>
+<div class="note">Out-of-pipeline domain: this is a consumer/family-entertainment study, not one of the-tool's AI research sectors, so it does not run the AI-sector corpus/storyline lints. It follows the deck's design and citation discipline, not the AI-pipeline schema.</div>
+`},
+
+{sec:"Back", title:"Legal notices", dark:true, body:`
+<div class="kicker">Legal notices</div>
+<h2>For internal Altis diligence discussion only.</h2>
+<p>This document is a preliminary research synthesis prepared for internal evaluation. It is not investment advice, an offer, or a solicitation. Figures marked illustrative are analyst-constructed scenarios, not forecasts or company disclosures. Material inputs — notably Neobio's financials and Upper East Side commercial rents — are unverified and flagged as holes; they must be independently confirmed before any capital decision. Third-party data is attributed to public sources believed reliable but not independently audited. Company and brand names are referenced for analysis and identification only.</p>
+`},
+
+{sec:"Back", title:"Thank you", dark:true, kind:"thanks"},
+];
+
+/* ---------- RENDER ---------- */
+const deck=document.getElementById('deck');
+function slideHTML(s,i){
+  if(s.kind==="cover"){
+    return `<section class="slide dark cover" data-title="Cover" data-sec="Front">
+      <div class="cover-inner">
+        <div class="cover-eyebrow">Altis · Diligence — Researcher Edition</div>
+        <h1>Neobio → Upper East Side</h1>
+        <div class="sub">Can the high-end Chinese "family center" model transplant to Manhattan as an independent NYC venture? A depth-first, fully-sourced read for someone new to the subject.</div>
+        <div class="meta">Reference case: Neobio (奈尔宝家庭中心), Shanghai · Thesis: build a NYC analog, not invest in Neobio<br/>Prepared for stanley@altis.vc · 2026-06-13 · ~50 slides · every claim cited</div>
+      </div></section>`;
+  }
+  if(s.kind==="toc"){
+    return `<section class="slide dark" data-title="Contents" data-sec="Front"><div class="slide-inner"><div class="kicker">Contents</div><div id="tocSlide"></div></div></section>`;
+  }
+  if(s.kind==="divider"){
+    return `<section class="slide dark divider ${s.secColor}" data-title="${s.h}" data-sec="${s.sec}">
+      <div class="divider-inner"><div class="big">Section ${s.secNo}</div><h1>${s.h}</h1><div class="lede">${s.lede}</div></div></section>`;
+  }
+  if(s.kind==="sources1"||s.kind==="sources2"){
+    const half=Math.ceil(CITATIONS.length/2);
+    const from=s.kind==="sources1"?0:half, to=s.kind==="sources1"?half:CITATIONS.length;
+    let items='';
+    for(let n=from;n<to;n++){const c=CITATIONS[n];items+=`<div class="s"><b>[${n+1}]</b> ${c.t}. <a href="${c.u}" target="_blank" style="color:var(--blue)">${c.u.replace(/^https?:\/\//,'')}</a> · ${c.d}${c.note?' · <em>'+c.note+'</em>':''}</div>`;}
+    return `<section class="slide" data-title="${s.title}" data-sec="Back"><div class="slide-inner"><div class="kicker">Sources ${s.kind==="sources1"?'I — references [1]–['+half+']':'II — references ['+(half+1)+']–['+CITATIONS.length+']'}</div><div class="srcs">${items}</div></div></section>`;
+  }
+  if(s.kind==="thanks"){
+    return `<section class="slide dark" data-title="Thank you" data-sec="Back"><div class="cover-inner"><div class="cover-eyebrow">Altis</div><h1 style="font-size:40px">Questions & next steps</h1><div class="sub">Suggested next moves: (1) pull a hard 2026 UES upper-floor rent comp [H1], (2) commission a China-language deep-dive or expert call on Neobio's actual unit economics [H2], (3) scout a discounted, correctly-zoned 10–15k sq ft UES space to convert thesis → LOI.</div></div></section>`;
+  }
+  const cls=s.dark?'slide dark':'slide';
+  const sc=s.secClass?(' '+s.secClass):'';
+  const dense=s.dense?' dense':'';
+  return `<section class="${cls}${sc}${dense}" data-title="${s.title}" data-sec="${s.sec||''}"><div class="slide-inner">${s.body}</div></section>`;
+}
+deck.innerHTML=SLIDES.map(slideHTML).join('');
+
+/* ---------- TOC build ---------- */
+const slidesEls=[...deck.querySelectorAll('.slide')];
+const tocList=document.getElementById('tocList');
+const tocSidebar=document.getElementById('tocSidebar');
+const tocBtns=[];
+let lastSec=null;
+slidesEls.forEach((el,i)=>{
+  const sec=el.getAttribute('data-sec')||'';
+  const title=el.getAttribute('data-title')||'';
+  if(sec!==lastSec){
+    const h=document.createElement('div');h.className='toc-section-header';h.textContent=sec;
+    tocList.appendChild(h);lastSec=sec;
+  }
+  const short=title.length>34?title.slice(0,31)+'…':title;
+  const btn=document.createElement('button');
+  btn.className='toc-item-btn nested';
+  btn.innerHTML=`<span class="toc-dot"></span><span class="toc-item-label">${short}</span><span class="toc-num">${i+1}</span>`;
+  btn.addEventListener('click',()=>goSlide(i));
+  tocList.appendChild(btn);
+  tocBtns.push(btn);
+});
+// duplicate into the Contents slide
+const tocSlide=document.getElementById('tocSlide');
+if(tocSlide){
+  let cs='<div style="column-count:3;column-gap:24px;margin-top:4px">';let ls=null;
+  slidesEls.forEach((el,i)=>{
+    const sec=el.getAttribute('data-sec')||'';const title=el.getAttribute('data-title')||'';
+    if(sec!==ls){cs+=`<div class="toc-sec" style="color:var(--cyan);margin:9px 0 3px;break-inside:avoid;-webkit-column-break-inside:avoid">${sec}</div>`;ls=sec;}
+    cs+=`<a data-i="${i}" style="display:block;color:#C7D2E2;text-decoration:none;font-size:10.5px;line-height:1.42;padding:0;break-inside:avoid;-webkit-column-break-inside:avoid">${String(i+1).padStart(2,'0')} · ${title}</a>`;
+  });
+  cs+='</div>';
+  tocSlide.innerHTML=cs;
+}
+
+/* ---------- NAV ---------- */
+let cur=0;
+function goSlide(i){cur=Math.max(0,Math.min(slidesEls.length-1,i));slidesEls[cur].scrollIntoView({behavior:'smooth'});}
+document.getElementById('next').onclick=()=>goSlide(cur+1);
+document.getElementById('prev').onclick=()=>goSlide(cur-1);
+(tocSlide?[...tocSlide.querySelectorAll('a')]:[]).forEach(a=>{
+  a.onclick=()=>goSlide(+a.getAttribute('data-i'));
+});
+// track current slide on scroll
+const io=new IntersectionObserver((ents)=>{
+  ents.forEach(e=>{if(e.isIntersecting){
+    cur=slidesEls.indexOf(e.target);
+    document.getElementById('pageno').textContent=`${cur+1} / ${slidesEls.length}`;
+    const dark=e.target.classList.contains('dark');
+    document.getElementById('nav').classList.toggle('on-dark',dark);
+    tocSidebar.classList.toggle('on-dark',dark);
+    tocBtns.forEach((b,i)=>b.classList.toggle('active',i===cur));
+    const ab=tocBtns[cur];
+    if(ab)ab.scrollIntoView({block:'nearest'});
+  }});
+},{threshold:0.55});
+slidesEls.forEach(el=>io.observe(el));
+// keyboard
+window.addEventListener('keydown',e=>{
+  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();goSlide(cur+1);}
+  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();goSlide(cur-1);}
+});
+// wheel handler — one slide per gesture (required: burst/momentum suppression)
+let wheelLock=false,wheelTimer=null;
+deck.addEventListener('wheel',e=>{
+  e.preventDefault();
+  if(wheelLock)return;
+  if(Math.abs(e.deltaY)<8)return;
+  wheelLock=true;
+  goSlide(cur+(e.deltaY>0?1:-1));
+  clearTimeout(wheelTimer);
+  wheelTimer=setTimeout(()=>{wheelLock=false;},700); // momentum tail suppression
+},{passive:false});
+document.getElementById('pageno').textContent=`1 / ${slidesEls.length}`;
+</script>
+</body>
+</html>
